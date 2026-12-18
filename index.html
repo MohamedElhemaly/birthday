@@ -1,533 +1,1259 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<meta name="theme-color" content="#150a22">
-<title>عيد ميلاد سعيد</title>
-<style>
-/* ============================================================
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#150a22">
+  <title>عيد ميلاد سعيد</title>
+  <style>
+    /* ============================================================
    عيد ميلاد سعيد — single file, no dependencies.
    Everything you edit lives in the CONFIG block in the <script>
    at the bottom: character, name, age, arabicNumerals, danceOnBeat.
    ============================================================ */
-:root{
-  --ink:#2b2320;
-  --ink-soft:#4a3b35;
-  --gold:#ffcf7a;
-  --gold-2:#ffe9bd;
-  --rose:#ff8fb0;
-  --cream:#fff5e2;
-  --plum:#2a1440;
-  --suit:#1b1a20;
-  --suit-2:#2b2a33;
-  --shirt:#fbfaf6;
-  --skin-boy:#efbf96;
-  --skin-boy-2:#dda87c;
-  --hair-boy:#241b18;
-  --skin-girl:#fdf3ea;
-  --hair-girl:#f2c65b;
-  --hair-girl-2:#e0ac3c;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{
-  margin:0;
-  font-family:"SF Arabic","Geeza Pro","Noto Sans Arabic","Noto Kufi Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
-  background:#0d0616;
-  color:#fff;
-  overflow:hidden;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-}
+    :root {
+      --ink: #2b2320;
+      --ink-soft: #4a3b35;
+      --gold: #ffcf7a;
+      --gold-2: #ffe9bd;
+      --rose: #ff8fb0;
+      --cream: #fff5e2;
+      --plum: #2a1440;
+      --suit: #1b1a20;
+      --suit-2: #2b2a33;
+      --shirt: #fbfaf6;
+      --skin-boy: #efbf96;
+      --skin-boy-2: #dda87c;
+      --hair-boy: #241b18;
+      --skin-girl: #fdf3ea;
+      --hair-girl: #f2c65b;
+      --hair-girl-2: #e0ac3c;
+    }
 
-/* ---------- stage ---------- */
-.stage{
-  position:fixed;
-  inset:0;
-  overflow:hidden;
-  background:
-    radial-gradient(115% 62% at 50% 4%, #43235e 0%, #2c1543 34%, #1a0d2b 64%, #0d0616 100%);
-}
-.glow{
-  position:absolute; left:50%; top:26%;
-  width:120vw; height:70vh; transform:translate(-50%,0);
-  background:radial-gradient(50% 50% at 50% 50%, rgba(255,186,110,.20), rgba(255,150,120,.07) 45%, rgba(0,0,0,0) 72%);
-  pointer-events:none;
-  z-index:1;
-}
-.bokeh{position:absolute;inset:0;z-index:1;pointer-events:none}
-.bokeh i{
-  position:absolute;display:block;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%, rgba(255,236,190,.95), rgba(255,196,120,.35) 55%, rgba(255,180,120,0) 72%);
-  filter:blur(.4px);
-  animation:float linear infinite;
-  opacity:.0;
-}
-@keyframes float{
-  0%{transform:translate3d(0,20px,0) scale(.9);opacity:0}
-  15%{opacity:.85}
-  85%{opacity:.7}
-  100%{transform:translate3d(14px,-70px,0) scale(1.08);opacity:0}
-}
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent
+    }
 
-/* string lights */
-.lights{position:absolute;top:0;left:0;width:100%;height:190px;z-index:2;pointer-events:none}
-.lights .bulb{animation:twinkle 3.6s ease-in-out infinite}
-.lights .bulb:nth-child(2n){animation-duration:4.4s;animation-delay:-1.2s}
-.lights .bulb:nth-child(3n){animation-duration:5.1s;animation-delay:-2.4s}
-@keyframes twinkle{0%,100%{opacity:.55}50%{opacity:1}}
+    html,
+    body {
+      height: 100%
+    }
 
-/* balloons */
-.balloons{position:absolute;inset:0;z-index:2;pointer-events:none}
-.balloon{position:absolute;animation:bob 7s ease-in-out infinite}
-.balloon.b2{animation-duration:8.6s;animation-delay:-2s}
-.balloon.b3{animation-duration:6.4s;animation-delay:-3.4s}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+    body {
+      margin: 0;
+      font-family: "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Noto Kufi Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #0d0616;
+      color: #fff;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
 
-/* ---------- header ---------- */
-.hdr{
-  position:absolute;top:0;left:0;right:0;z-index:6;
-  padding:34px 22px 0;text-align:center;
-  pointer-events:none;
-}
-.kicker{
-  font-size:12.5px;letter-spacing:.16em;font-weight:600;
-  color:var(--gold);opacity:.9;margin:0 0 10px;
-}
-.name{
-  margin:0;font-size:44px;line-height:1.16;font-weight:800;
-  color:#fff;letter-spacing:-.01em;
-  text-shadow:0 0 30px rgba(255,186,120,.45), 0 2px 12px rgba(0,0,0,.35);
-  word-break:break-word;
-}
-.age{
-  margin:8px 0 0;font-size:17px;font-weight:600;
-  color:var(--gold-2);opacity:.92;letter-spacing:.02em;
-}
-.reveal{
-  margin:14px auto 0;max-width:300px;
-  font-size:15px;line-height:1.6;color:var(--cream);
-  opacity:0;transform:translateY(10px);
-  transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);
-}
-.reveal b{color:var(--gold);font-weight:700}
-.stage.blown .reveal{opacity:1;transform:none}
+    /* ---------- stage ---------- */
+    .stage {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(115% 62% at 50% 4%, #43235e 0%, #2c1543 34%, #1a0d2b 64%, #0d0616 100%);
+    }
 
-/* ---------- scene / character ---------- */
-.scene{
-  position:absolute;left:0;right:0;bottom:74px;height:69vh;z-index:5;
-}
-.walker-svg{display:block;width:100%;height:100%;overflow:visible}
+    .glow {
+      position: absolute;
+      left: 50%;
+      top: 26%;
+      width: 120vw;
+      height: 70vh;
+      transform: translate(-50%, 0);
+      background: radial-gradient(50% 50% at 50% 50%, rgba(255, 186, 110, .20), rgba(255, 150, 120, .07) 45%, rgba(0, 0, 0, 0) 72%);
+      pointer-events: none;
+      z-index: 1;
+    }
 
-.char{display:none}
-.stage[data-char="boy"] .char-boy{display:block}
-.stage[data-char="girl"] .char-girl{display:block}
+    .bokeh {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none
+    }
 
-.walker{transform:translateX(-560px);transition:transform 2.5s cubic-bezier(.36,.03,.24,1)}
-.stage.open .walker{transform:translateX(0)}
+    .bokeh i {
+      position: absolute;
+      display: block;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(255, 236, 190, .95), rgba(255, 196, 120, .35) 55%, rgba(255, 180, 120, 0) 72%);
+      filter: blur(.4px);
+      animation: float linear infinite;
+      opacity: .0;
+    }
 
-@keyframes stepbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.stage.walking .rig-walk{animation:stepbob .46s ease-in-out infinite}
+    @keyframes float {
+      0% {
+        transform: translate3d(0, 20px, 0) scale(.9);
+        opacity: 0
+      }
 
-/* idle layers — every one on its own clock so nothing marches in time */
-.rig-breathe{animation:breathe 3.4s ease-in-out infinite;transform-box:view-box;transform-origin:215px 470px}
-@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+      15% {
+        opacity: .85
+      }
 
-.rig-sway{animation:sway 5.2s ease-in-out infinite;transform-box:view-box;transform-origin:215px 470px}
-@keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+      85% {
+        opacity: .7
+      }
 
-.head-tilt{animation:tilt 7.4s ease-in-out infinite;transform-box:view-box;transform-origin:215px 262px}
-@keyframes tilt{
-  0%,100%{transform:rotate(0deg)}
-  30%{transform:rotate(-1.8deg)}
-  62%{transform:rotate(1.4deg)}
-  80%{transform:rotate(.4deg)}
-}
+      100% {
+        transform: translate3d(14px, -70px, 0) scale(1.08);
+        opacity: 0
+      }
+    }
 
-.eyes{animation:blink 4.7s infinite;transform-box:view-box;transform-origin:215px 158px}
-@keyframes blink{
-  0%,92%,100%{transform:scaleY(1)}
-  94%{transform:scaleY(.08)}
-  95.5%{transform:scaleY(1)}
-  96.5%{transform:scaleY(.08)}
-  98%{transform:scaleY(1)}
-}
-.look{animation:look 9.5s ease-in-out infinite;transform-box:view-box;transform-origin:215px 158px}
-@keyframes look{
-  0%,58%,100%{transform:translateX(0)}
-  64%,72%{transform:translateX(4px)}
-  78%{transform:translateX(0)}
-}
+    /* string lights */
+    .lights {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 190px;
+      z-index: 2;
+      pointer-events: none
+    }
 
-.ear-l{animation:twitch 6.4s ease-in-out infinite;transform-box:view-box;transform-origin:152px 110px}
-.ear-r{animation:twitch 8.3s ease-in-out infinite reverse;transform-box:view-box;transform-origin:278px 110px}
-@keyframes twitch{
-  0%,88%,100%{transform:rotate(0deg)}
-  91%{transform:rotate(-7deg)}
-  94%{transform:rotate(2deg)}
-  97%{transform:rotate(-2deg)}
-}
+    .lights .bulb {
+      animation: twinkle 3.6s ease-in-out infinite
+    }
 
-.hair-back{animation:hairsway 5.6s ease-in-out infinite;transform-box:view-box;transform-origin:215px 100px}
-@keyframes hairsway{0%,100%{transform:rotate(-.9deg)}50%{transform:rotate(.9deg)}}
-.ribbon{animation:ribbon 4.6s ease-in-out infinite;transform-box:view-box;transform-origin:146px 200px}
-@keyframes ribbon{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+    .lights .bulb:nth-child(2n) {
+      animation-duration: 4.4s;
+      animation-delay: -1.2s
+    }
 
-/* arms: rigid rotation about the shoulder.
+    .lights .bulb:nth-child(3n) {
+      animation-duration: 5.1s;
+      animation-delay: -2.4s
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: .55
+      }
+
+      50% {
+        opacity: 1
+      }
+    }
+
+    /* balloons */
+    .balloons {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none
+    }
+
+    .balloon {
+      position: absolute;
+      animation: bob 7s ease-in-out infinite
+    }
+
+    .balloon.b2 {
+      animation-duration: 8.6s;
+      animation-delay: -2s
+    }
+
+    .balloon.b3 {
+      animation-duration: 6.4s;
+      animation-delay: -3.4s
+    }
+
+    @keyframes bob {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-2deg)
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(2deg)
+      }
+    }
+
+    /* ---------- header ---------- */
+    .hdr {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 6;
+      padding: 34px 22px 0;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .kicker {
+      font-size: 12.5px;
+      letter-spacing: .16em;
+      font-weight: 600;
+      color: var(--gold);
+      opacity: .9;
+      margin: 0 0 10px;
+    }
+
+    .name {
+      margin: 0;
+      font-size: 44px;
+      line-height: 1.16;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -.01em;
+      text-shadow: 0 0 30px rgba(255, 186, 120, .45), 0 2px 12px rgba(0, 0, 0, .35);
+      word-break: break-word;
+    }
+
+    .age {
+      margin: 8px 0 0;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--gold-2);
+      opacity: .92;
+      letter-spacing: .02em;
+    }
+
+    .reveal {
+      margin: 14px auto 0;
+      max-width: 300px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--cream);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .reveal b {
+      color: var(--gold);
+      font-weight: 700
+    }
+
+    .stage.blown .reveal {
+      opacity: 1;
+      transform: none
+    }
+
+    /* ---------- scene / character ---------- */
+    .scene {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 74px;
+      height: 69vh;
+      z-index: 5;
+    }
+
+    .walker-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible
+    }
+
+    .char {
+      display: none
+    }
+
+    .stage[data-char="boy"] .char-boy {
+      display: block
+    }
+
+    .stage[data-char="girl"] .char-girl {
+      display: block
+    }
+
+    .walker {
+      transform: translateX(-560px);
+      transition: transform 2.5s cubic-bezier(.36, .03, .24, 1)
+    }
+
+    .stage.open .walker {
+      transform: translateX(0)
+    }
+
+    @keyframes stepbob {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-8px)
+      }
+    }
+
+    .stage.walking .rig-walk {
+      animation: stepbob .46s ease-in-out infinite
+    }
+
+    /* idle layers — every one on its own clock so nothing marches in time */
+    .rig-breathe {
+      animation: breathe 3.4s ease-in-out infinite;
+      transform-box: view-box;
+      transform-origin: 215px 470px
+    }
+
+    @keyframes breathe {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-5px)
+      }
+    }
+
+    .rig-sway {
+      animation: sway 5.2s ease-in-out infinite;
+      transform-box: view-box;
+      transform-origin: 215px 470px
+    }
+
+    @keyframes sway {
+
+      0%,
+      100% {
+        transform: rotate(-1.1deg)
+      }
+
+      50% {
+        transform: rotate(1.1deg)
+      }
+    }
+
+    .head-tilt {
+      animation: tilt 7.4s ease-in-out infinite;
+      transform-box: view-box;
+      transform-origin: 215px 262px
+    }
+
+    @keyframes tilt {
+
+      0%,
+      100% {
+        transform: rotate(0deg)
+      }
+
+      30% {
+        transform: rotate(-1.8deg)
+      }
+
+      62% {
+        transform: rotate(1.4deg)
+      }
+
+      80% {
+        transform: rotate(.4deg)
+      }
+    }
+
+    .eyes {
+      animation: blink 4.7s infinite;
+      transform-box: view-box;
+      transform-origin: 215px 158px
+    }
+
+    @keyframes blink {
+
+      0%,
+      92%,
+      100% {
+        transform: scaleY(1)
+      }
+
+      94% {
+        transform: scaleY(.08)
+      }
+
+      95.5% {
+        transform: scaleY(1)
+      }
+
+      96.5% {
+        transform: scaleY(.08)
+      }
+
+      98% {
+        transform: scaleY(1)
+      }
+    }
+
+    .look {
+      animation: look 9.5s ease-in-out infinite;
+      transform-box: view-box;
+      transform-origin: 215px 158px
+    }
+
+    @keyframes look {
+
+      0%,
+      58%,
+      100% {
+        transform: translateX(0)
+      }
+
+      64%,
+      72% {
+        transform: translateX(4px)
+      }
+
+      78% {
+        transform: translateX(0)
+      }
+    }
+
+    .ear-l {
+      animation: twitch 6.4s ease-in-out infinite;
+      transform-box: view-box;
+      transform-origin: 152px 110px
+    }
+
+    .ear-r {
+      animation: twitch 8.3s ease-in-out infinite reverse;
+      transform-box: view-box;
+      transform-origin: 278px 110px
+    }
+
+    @keyframes twitch {
+
+      0%,
+      88%,
+      100% {
+        transform: rotate(0deg)
+      }
+
+      91% {
+        transform: rotate(-7deg)
+      }
+
+      94% {
+        transform: rotate(2deg)
+      }
+
+      97% {
+        transform: rotate(-2deg)
+      }
+    }
+
+    .hair-back {
+      animation: hairsway 5.6s ease-in-out infinite;
+      transform-box: view-box;
+      transform-origin: 215px 100px
+    }
+
+    @keyframes hairsway {
+
+      0%,
+      100% {
+        transform: rotate(-.9deg)
+      }
+
+      50% {
+        transform: rotate(.9deg)
+      }
+    }
+
+    .ribbon {
+      animation: ribbon 4.6s ease-in-out infinite;
+      transform-box: view-box;
+      transform-origin: 146px 200px
+    }
+
+    @keyframes ribbon {
+
+      0%,
+      100% {
+        transform: rotate(-3deg)
+      }
+
+      50% {
+        transform: rotate(3deg)
+      }
+    }
+
+    /* arms: rigid rotation about the shoulder.
    rest: hand hangs down-out. clap: hand swings in to the chest centre line.
    left hand (148,324) -> (203,314)  = -67.7deg around (168,278)
    right hand (282,324) -> (227,314) = +67.7deg around (262,278) */
-.arm-l{transform-origin:168px 278px;transform-box:view-box}
-.arm-r{transform-origin:262px 278px;transform-box:view-box}
+    .arm-l {
+      transform-origin: 168px 278px;
+      transform-box: view-box
+    }
 
-.stage.clapping .arm-l{animation:clapL var(--clapdur,.577s) cubic-bezier(.4,.02,.4,1) infinite}
-.stage.clapping .arm-r{animation:clapR var(--clapdur,.577s) cubic-bezier(.4,.02,.4,1) infinite}
-@keyframes clapL{
-  0%{transform:rotate(0deg)}
-  28%{transform:rotate(-58deg)}
-  38%{transform:rotate(-67.7deg)}
-  42%{transform:rotate(-64deg)}
-  56%{transform:rotate(-58deg)}
-  100%{transform:rotate(0deg)}
-}
-@keyframes clapR{
-  0%{transform:rotate(0deg)}
-  28%{transform:rotate(58deg)}
-  38%{transform:rotate(67.7deg)}
-  42%{transform:rotate(64deg)}
-  56%{transform:rotate(58deg)}
-  100%{transform:rotate(0deg)}
-}
-/* body bounce on the beat, slightly behind the hands */
-.stage.clapping .rig-breathe{animation:beat calc(var(--clapdur,.577s) * 2) ease-in-out infinite}
-@keyframes beat{
-  0%,100%{transform:translateY(0) scaleY(1)}
-  12%{transform:translateY(3px) scaleY(.985)}
-  40%{transform:translateY(-6px) scaleY(1.01)}
-  60%{transform:translateY(0) scaleY(1)}
-}
-.stage.clapping .head-tilt{animation:headbeat calc(var(--clapdur,.577s) * 2) ease-in-out infinite}
-@keyframes headbeat{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.6deg)}}
+    .arm-r {
+      transform-origin: 262px 278px;
+      transform-box: view-box
+    }
 
-/* happy hop when the candles are out */
-.stage.blown .rig-walk{animation:hop .9s cubic-bezier(.3,.7,.3,1) 1}
-@keyframes hop{
-  0%{transform:translateY(0)}
-  30%{transform:translateY(-26px)}
-  55%{transform:translateY(0)}
-  70%{transform:translateY(-9px)}
-  85%,100%{transform:translateY(0)}
-}
+    .stage.clapping .arm-l {
+      animation: clapL var(--clapdur, .577s) cubic-bezier(.4, .02, .4, 1) infinite
+    }
 
-/* ---------- cake ---------- */
-.flame{
-  transform-box:fill-box;transform-origin:50% 100%;
-  animation:flicker .42s ease-in-out infinite alternate;
-}
-.flame:nth-of-type(2n){animation-duration:.33s}
-@keyframes flicker{
-  0%{transform:scale(1,1) rotate(-2deg);opacity:.95}
-  100%{transform:scale(.9,1.1) rotate(2deg);opacity:1}
-}
-.candle .glow{opacity:.85;transition:opacity .3s}
-.candle.out .flame,.candle.out .glow{opacity:0!important;transform:scale(.2);animation:none!important;transition:opacity .25s ease, transform .25s ease}
-.candle .smoke{opacity:0}
-.candle.out .smoke{animation:smoke 1.8s ease-out forwards}
-@keyframes smoke{
-  0%{opacity:.55;transform:translateY(0) scale(.6)}
-  100%{opacity:0;transform:translateY(-34px) scale(1.5)}
-}
+    .stage.clapping .arm-r {
+      animation: clapR var(--clapdur, .577s) cubic-bezier(.4, .02, .4, 1) infinite
+    }
 
-/* ---------- curtains ---------- */
-.curtain{
-  position:absolute;top:0;bottom:0;width:57%;z-index:8;
-  background:
-    repeating-linear-gradient(90deg,
-      #5d0f2a 0 10px,
-      #8b1b3f 10px 26px,
-      #a52549 26px 34px,
-      #7a1535 34px 50px,
-      #4e0b23 50px 58px);
-  box-shadow:inset 0 -40px 90px rgba(0,0,0,.55), inset 0 40px 60px rgba(0,0,0,.4);
-  transition:transform 1.75s cubic-bezier(.6,.01,.2,1);
-  will-change:transform;
-}
-.curtain-l{left:0;border-right:3px solid rgba(0,0,0,.35)}
-.curtain-r{right:0;border-left:3px solid rgba(0,0,0,.35);transform:scaleX(-1)}
-.curtain-r{transform:none}
-.stage.open .curtain-l{transform:translateX(-104%)}
-.stage.open .curtain-r{transform:translateX(104%)}
-.valance{
-  position:absolute;top:0;left:0;right:0;height:74px;z-index:9;
-  background:
-    repeating-linear-gradient(90deg,#8b1b3f 0 18px,#a52549 18px 34px,#6d1231 34px 54px);
-  box-shadow:0 8px 24px rgba(0,0,0,.5);
-  transition:transform 1.2s cubic-bezier(.6,.01,.2,1);
-  border-bottom:3px solid rgba(0,0,0,.3);
-}
-.valance::after{
-  content:"";position:absolute;left:0;right:0;top:100%;height:26px;
-  background:radial-gradient(50% 100% at 50% 0,#a52549 0 68%,rgba(0,0,0,0) 70%) 0 0/44px 26px repeat-x;
-}
-.stage.open .valance{transform:translateY(-104%)}
+    @keyframes clapL {
+      0% {
+        transform: rotate(0deg)
+      }
 
-.opener{
-  position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
-  z-index:10;display:flex;flex-direction:column;align-items:center;gap:12px;
-  background:none;border:0;color:#ffe9bd;font-family:inherit;cursor:pointer;
-  transition:opacity .4s;
-}
-.stage.open .opener{opacity:0;pointer-events:none}
-.opener .disc{
-  width:88px;height:88px;border-radius:50%;
-  background:radial-gradient(circle at 40% 34%, #ffe2a8, #e8a54b 62%, #b9772a);
-  display:grid;place-items:center;font-size:34px;color:#4a1f10;
-  box-shadow:0 0 0 6px rgba(255,220,160,.22), 0 14px 34px rgba(0,0,0,.45);
-  animation:pulse 2.6s ease-in-out infinite;
-}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-.opener span{font-size:14.5px;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+      28% {
+        transform: rotate(-58deg)
+      }
 
-/* ---------- controls ---------- */
-.controls{
-  position:absolute;left:0;right:0;bottom:22px;z-index:11;
-  display:flex;gap:10px;justify-content:center;align-items:center;
-  padding:0 18px;
-}
-.btn{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:inherit;font-size:14.5px;font-weight:600;color:#fff3dc;
-  padding:12px 18px;border-radius:999px;cursor:pointer;
-  background:rgba(255,255,255,.10);
-  border:1px solid rgba(255,220,170,.30);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  box-shadow:0 8px 22px rgba(0,0,0,.28);
-  transition:transform .16s ease, background .2s ease, opacity .2s;
-}
-.btn:active{transform:scale(.96)}
-.btn[hidden]{display:none!important}
-.btn[disabled]{opacity:.45;pointer-events:none}
-.btn.primary{
-  background:linear-gradient(180deg,#ffd489,#eaa54d);
-  color:#3d1e0c;border-color:rgba(255,255,255,.45);
-  box-shadow:0 10px 26px rgba(233,160,80,.35);
-}
-.btn .ico{display:inline-flex;line-height:1}
-.btn .ic{width:17px;height:17px;fill:currentColor;display:block}
-.gear .ic{width:19px;height:19px;stroke:currentColor;fill:none;display:block}
-.opener .ic{width:34px;height:34px;stroke:#4a1f10;fill:none}
-.gear{
-  position:absolute;left:14px;top:18px;z-index:11;
-  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;opacity:.8;
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,220,170,.22);
-  color:#ffe0b0;font-size:17px;cursor:pointer;backdrop-filter:blur(8px);
-}
-.gear:active{transform:scale(.94)}
+      38% {
+        transform: rotate(-67.7deg)
+      }
 
-/* ---------- settings sheet ---------- */
-.sheet{
-  position:absolute;left:0;right:0;bottom:0;z-index:14;
-  background:rgba(28,15,42,.96);
-  border-top:1px solid rgba(255,210,150,.18);
-  border-radius:22px 22px 0 0;
-  padding:16px 18px 24px;
-  transform:translateY(112%);
-  transition:transform .34s cubic-bezier(.3,.8,.2,1);
-  box-shadow:0 -18px 50px rgba(0,0,0,.55);
-}
-.sheet.on{transform:translateY(0)}
-.sheet h3{margin:2px 0 14px;font-size:15px;font-weight:700;color:#ffe6bb}
-.row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.row label{width:64px;font-size:14px;color:#e9d8c4}
-.row input{
-  flex:1;font-family:inherit;font-size:16px;color:#fff;
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,220,170,.2);
-  border-radius:12px;padding:11px 12px;outline:none;
-}
-.row input:focus{border-color:rgba(255,200,120,.65);background:rgba(255,255,255,.12)}
-.sheet .actions{display:flex;gap:10px;margin-top:4px}
-.sheet .actions .btn{flex:1;justify-content:center}
-.note{font-size:12px;color:#b9a894;margin:0 0 12px;line-height:1.5}
+      42% {
+        transform: rotate(-64deg)
+      }
 
-/* ---------- confetti ---------- */
-.confetti{position:absolute;inset:0;z-index:12;pointer-events:none;overflow:hidden}
-.confetti i{
-  position:absolute;top:-20px;display:block;border-radius:1px;
-  animation:fall linear forwards;
-}
-@keyframes fall{
-  0%{transform:translateY(-20px) rotate(0deg);opacity:1}
-  100%{transform:translateY(102vh) rotate(720deg);opacity:.9}
-}
+      56% {
+        transform: rotate(-58deg)
+      }
 
-/* ---------- reduced motion ---------- */
-@media (prefers-reduced-motion: reduce){
-  .walker{transform:none;transition:none}
-  .curtain{transition:none}
-  .rig-breathe,.rig-sway,.head-tilt,.eyes,.look,.ear-l,.ear-r,.hair-back,.ribbon,
-  .arm-l,.arm-r,.flame,.balloon,.bokeh i,.opener .disc{animation:none!important}
-  .stage.clapping .arm-l{transform:rotate(-67.7deg)}
-  .stage.clapping .arm-r{transform:rotate(67.7deg)}
-  .confetti{display:none}
-  .char{animation:fadein .8s ease both}
-  @keyframes fadein{from{opacity:0}to{opacity:1}}
-}
-</style>
+      100% {
+        transform: rotate(0deg)
+      }
+    }
+
+    @keyframes clapR {
+      0% {
+        transform: rotate(0deg)
+      }
+
+      28% {
+        transform: rotate(58deg)
+      }
+
+      38% {
+        transform: rotate(67.7deg)
+      }
+
+      42% {
+        transform: rotate(64deg)
+      }
+
+      56% {
+        transform: rotate(58deg)
+      }
+
+      100% {
+        transform: rotate(0deg)
+      }
+    }
+
+    /* body bounce on the beat, slightly behind the hands */
+    .stage.clapping .rig-breathe {
+      animation: beat calc(var(--clapdur, .577s) * 2) ease-in-out infinite
+    }
+
+    @keyframes beat {
+
+      0%,
+      100% {
+        transform: translateY(0) scaleY(1)
+      }
+
+      12% {
+        transform: translateY(3px) scaleY(.985)
+      }
+
+      40% {
+        transform: translateY(-6px) scaleY(1.01)
+      }
+
+      60% {
+        transform: translateY(0) scaleY(1)
+      }
+    }
+
+    .stage.clapping .head-tilt {
+      animation: headbeat calc(var(--clapdur, .577s) * 2) ease-in-out infinite
+    }
+
+    @keyframes headbeat {
+
+      0%,
+      100% {
+        transform: rotate(-1deg)
+      }
+
+      50% {
+        transform: rotate(1.6deg)
+      }
+    }
+
+    /* happy hop when the candles are out */
+    .stage.blown .rig-walk {
+      animation: hop .9s cubic-bezier(.3, .7, .3, 1) 1
+    }
+
+    @keyframes hop {
+      0% {
+        transform: translateY(0)
+      }
+
+      30% {
+        transform: translateY(-26px)
+      }
+
+      55% {
+        transform: translateY(0)
+      }
+
+      70% {
+        transform: translateY(-9px)
+      }
+
+      85%,
+      100% {
+        transform: translateY(0)
+      }
+    }
+
+    /* ---------- cake ---------- */
+    .flame {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: flicker .42s ease-in-out infinite alternate;
+    }
+
+    .flame:nth-of-type(2n) {
+      animation-duration: .33s
+    }
+
+    @keyframes flicker {
+      0% {
+        transform: scale(1, 1) rotate(-2deg);
+        opacity: .95
+      }
+
+      100% {
+        transform: scale(.9, 1.1) rotate(2deg);
+        opacity: 1
+      }
+    }
+
+    .candle .glow {
+      opacity: .85;
+      transition: opacity .3s
+    }
+
+    .candle.out .flame,
+    .candle.out .glow {
+      opacity: 0 !important;
+      transform: scale(.2);
+      animation: none !important;
+      transition: opacity .25s ease, transform .25s ease
+    }
+
+    .candle .smoke {
+      opacity: 0
+    }
+
+    .candle.out .smoke {
+      animation: smoke 1.8s ease-out forwards
+    }
+
+    @keyframes smoke {
+      0% {
+        opacity: .55;
+        transform: translateY(0) scale(.6)
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-34px) scale(1.5)
+      }
+    }
+
+    /* ---------- curtains ---------- */
+    .curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 57%;
+      z-index: 8;
+      background:
+        repeating-linear-gradient(90deg,
+          #5d0f2a 0 10px,
+          #8b1b3f 10px 26px,
+          #a52549 26px 34px,
+          #7a1535 34px 50px,
+          #4e0b23 50px 58px);
+      box-shadow: inset 0 -40px 90px rgba(0, 0, 0, .55), inset 0 40px 60px rgba(0, 0, 0, .4);
+      transition: transform 1.75s cubic-bezier(.6, .01, .2, 1);
+      will-change: transform;
+    }
+
+    .curtain-l {
+      left: 0;
+      border-right: 3px solid rgba(0, 0, 0, .35)
+    }
+
+    .curtain-r {
+      right: 0;
+      border-left: 3px solid rgba(0, 0, 0, .35);
+      transform: scaleX(-1)
+    }
+
+    .curtain-r {
+      transform: none
+    }
+
+    .stage.open .curtain-l {
+      transform: translateX(-104%)
+    }
+
+    .stage.open .curtain-r {
+      transform: translateX(104%)
+    }
+
+    .valance {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 74px;
+      z-index: 9;
+      background:
+        repeating-linear-gradient(90deg, #8b1b3f 0 18px, #a52549 18px 34px, #6d1231 34px 54px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+      transition: transform 1.2s cubic-bezier(.6, .01, .2, 1);
+      border-bottom: 3px solid rgba(0, 0, 0, .3);
+    }
+
+    .valance::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 26px;
+      background: radial-gradient(50% 100% at 50% 0, #a52549 0 68%, rgba(0, 0, 0, 0) 70%) 0 0/44px 26px repeat-x;
+    }
+
+    .stage.open .valance {
+      transform: translateY(-104%)
+    }
+
+    .opener {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: 0;
+      color: #ffe9bd;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity .4s;
+    }
+
+    .stage.open .opener {
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .opener .disc {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 34%, #ffe2a8, #e8a54b 62%, #b9772a);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      color: #4a1f10;
+      box-shadow: 0 0 0 6px rgba(255, 220, 160, .22), 0 14px 34px rgba(0, 0, 0, .45);
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.06)
+      }
+    }
+
+    .opener span {
+      font-size: 14.5px;
+      letter-spacing: .04em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, .6)
+    }
+
+    /* ---------- controls ---------- */
+    .controls {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 22px;
+      z-index: 11;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      padding: 0 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #fff3dc;
+      padding: 12px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, .10);
+      border: 1px solid rgba(255, 220, 170, .30);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .28);
+      transition: transform .16s ease, background .2s ease, opacity .2s;
+    }
+
+    .btn:active {
+      transform: scale(.96)
+    }
+
+    .btn[hidden] {
+      display: none !important
+    }
+
+    .btn[disabled] {
+      opacity: .45;
+      pointer-events: none
+    }
+
+    .btn.primary {
+      background: linear-gradient(180deg, #ffd489, #eaa54d);
+      color: #3d1e0c;
+      border-color: rgba(255, 255, 255, .45);
+      box-shadow: 0 10px 26px rgba(233, 160, 80, .35);
+    }
+
+    .btn .ico {
+      display: inline-flex;
+      line-height: 1
+    }
+
+    .btn .ic {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+      display: block
+    }
+
+    .gear .ic {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      display: block
+    }
+
+    .opener .ic {
+      width: 34px;
+      height: 34px;
+      stroke: #4a1f10;
+      fill: none
+    }
+
+    .gear {
+      position: absolute;
+      left: 14px;
+      top: 18px;
+      z-index: 11;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      opacity: .8;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 220, 170, .22);
+      color: #ffe0b0;
+      font-size: 17px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .gear:active {
+      transform: scale(.94)
+    }
+
+    /* ---------- settings sheet ---------- */
+    .sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 14;
+      background: rgba(28, 15, 42, .96);
+      border-top: 1px solid rgba(255, 210, 150, .18);
+      border-radius: 22px 22px 0 0;
+      padding: 16px 18px 24px;
+      transform: translateY(112%);
+      transition: transform .34s cubic-bezier(.3, .8, .2, 1);
+      box-shadow: 0 -18px 50px rgba(0, 0, 0, .55);
+    }
+
+    .sheet.on {
+      transform: translateY(0)
+    }
+
+    .sheet h3 {
+      margin: 2px 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffe6bb
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px
+    }
+
+    .row label {
+      width: 64px;
+      font-size: 14px;
+      color: #e9d8c4
+    }
+
+    .row input {
+      flex: 1;
+      font-family: inherit;
+      font-size: 16px;
+      color: #fff;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 220, 170, .2);
+      border-radius: 12px;
+      padding: 11px 12px;
+      outline: none;
+    }
+
+    .row input:focus {
+      border-color: rgba(255, 200, 120, .65);
+      background: rgba(255, 255, 255, .12)
+    }
+
+    .sheet .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px
+    }
+
+    .sheet .actions .btn {
+      flex: 1;
+      justify-content: center
+    }
+
+    .note {
+      font-size: 12px;
+      color: #b9a894;
+      margin: 0 0 12px;
+      line-height: 1.5
+    }
+
+    /* ---------- confetti ---------- */
+    .confetti {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      overflow: hidden
+    }
+
+    .confetti i {
+      position: absolute;
+      top: -20px;
+      display: block;
+      border-radius: 1px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1
+      }
+
+      100% {
+        transform: translateY(102vh) rotate(720deg);
+        opacity: .9
+      }
+    }
+
+    /* ---------- reduced motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      .walker {
+        transform: none;
+        transition: none
+      }
+
+      .curtain {
+        transition: none
+      }
+
+      .rig-breathe,
+      .rig-sway,
+      .head-tilt,
+      .eyes,
+      .look,
+      .ear-l,
+      .ear-r,
+      .hair-back,
+      .ribbon,
+      .arm-l,
+      .arm-r,
+      .flame,
+      .balloon,
+      .bokeh i,
+      .opener .disc {
+        animation: none !important
+      }
+
+      .stage.clapping .arm-l {
+        transform: rotate(-67.7deg)
+      }
+
+      .stage.clapping .arm-r {
+        transform: rotate(67.7deg)
+      }
+
+      .confetti {
+        display: none
+      }
+
+      .char {
+        animation: fadein .8s ease both
+      }
+
+      @keyframes fadein {
+        from {
+          opacity: 0
+        }
+
+        to {
+          opacity: 1
+        }
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="stage" id="stage" data-char="boy">
+  <div class="stage" id="stage" data-char="boy">
 
-  <div class="glow"></div>
-  <div class="bokeh" id="bokeh"></div>
+    <div class="glow"></div>
+    <div class="bokeh" id="bokeh"></div>
 
-  <!-- string lights -->
-  <svg class="lights" viewBox="0 0 430 190" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M -10 26 Q 108 96 215 44 Q 322 96 440 26" fill="none" stroke="#2b1a34" stroke-width="1.6" opacity=".8"/>
-    <path d="M -10 56 Q 108 122 215 76 Q 322 122 440 56" fill="none" stroke="#2b1a34" stroke-width="1.4" opacity=".6"/>
-    <g fill="#ffd489">
-      <circle class="bulb" cx="24" cy="45" r="3.6"/><circle class="bulb" cx="60" cy="62" r="3.6"/>
-      <circle class="bulb" cx="96" cy="75" r="3.6"/><circle class="bulb" cx="132" cy="80" r="3.6"/>
-      <circle class="bulb" cx="168" cy="70" r="3.6"/><circle class="bulb" cx="204" cy="50" r="3.6"/>
-      <circle class="bulb" cx="240" cy="58" r="3.6"/><circle class="bulb" cx="276" cy="76" r="3.6"/>
-      <circle class="bulb" cx="312" cy="80" r="3.6"/><circle class="bulb" cx="348" cy="70" r="3.6"/>
-      <circle class="bulb" cx="384" cy="52" r="3.6"/><circle class="bulb" cx="414" cy="38" r="3.6"/>
-    </g>
-    <g fill="#ffb3c8" opacity=".9">
-      <circle class="bulb" cx="42" cy="76" r="2.6"/><circle class="bulb" cx="114" cy="98" r="2.6"/>
-      <circle class="bulb" cx="186" cy="90" r="2.6"/><circle class="bulb" cx="258" cy="96" r="2.6"/>
-      <circle class="bulb" cx="330" cy="96" r="2.6"/><circle class="bulb" cx="400" cy="66" r="2.6"/>
-    </g>
-  </svg>
-
-  <!-- balloons -->
-  <div class="balloons" aria-hidden="true">
-    <svg class="balloon" style="left:-14px;top:150px;width:86px" viewBox="0 0 86 150">
-      <path d="M43 96 q 6 26 -2 50" fill="none" stroke="#c9a2b8" stroke-width="1.6" opacity=".7"/>
-      <ellipse cx="43" cy="52" rx="34" ry="42" fill="#ff8fb0" opacity=".95"/>
-      <ellipse cx="33" cy="40" rx="9" ry="13" fill="#ffc2d4" opacity=".75"/>
-      <path d="M43 94 l -7 9 l 14 0 z" fill="#e06c8f"/>
+    <!-- string lights -->
+    <svg class="lights" viewBox="0 0 430 190" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M -10 26 Q 108 96 215 44 Q 322 96 440 26" fill="none" stroke="#2b1a34" stroke-width="1.6" opacity=".8" />
+      <path d="M -10 56 Q 108 122 215 76 Q 322 122 440 56" fill="none" stroke="#2b1a34" stroke-width="1.4"
+        opacity=".6" />
+      <g fill="#ffd489">
+        <circle class="bulb" cx="24" cy="45" r="3.6" />
+        <circle class="bulb" cx="60" cy="62" r="3.6" />
+        <circle class="bulb" cx="96" cy="75" r="3.6" />
+        <circle class="bulb" cx="132" cy="80" r="3.6" />
+        <circle class="bulb" cx="168" cy="70" r="3.6" />
+        <circle class="bulb" cx="204" cy="50" r="3.6" />
+        <circle class="bulb" cx="240" cy="58" r="3.6" />
+        <circle class="bulb" cx="276" cy="76" r="3.6" />
+        <circle class="bulb" cx="312" cy="80" r="3.6" />
+        <circle class="bulb" cx="348" cy="70" r="3.6" />
+        <circle class="bulb" cx="384" cy="52" r="3.6" />
+        <circle class="bulb" cx="414" cy="38" r="3.6" />
+      </g>
+      <g fill="#ffb3c8" opacity=".9">
+        <circle class="bulb" cx="42" cy="76" r="2.6" />
+        <circle class="bulb" cx="114" cy="98" r="2.6" />
+        <circle class="bulb" cx="186" cy="90" r="2.6" />
+        <circle class="bulb" cx="258" cy="96" r="2.6" />
+        <circle class="bulb" cx="330" cy="96" r="2.6" />
+        <circle class="bulb" cx="400" cy="66" r="2.6" />
+      </g>
     </svg>
-    <svg class="balloon b2" style="right:-16px;top:186px;width:76px" viewBox="0 0 86 150">
-      <path d="M43 96 q 6 26 -2 50" fill="none" stroke="#c9a2b8" stroke-width="1.6" opacity=".7"/>
-      <ellipse cx="43" cy="52" rx="34" ry="42" fill="#ffcf7a" opacity=".95"/>
-      <ellipse cx="33" cy="40" rx="9" ry="13" fill="#fff0cc" opacity=".8"/>
-      <path d="M43 94 l -7 9 l 14 0 z" fill="#d9a44e"/>
-    </svg>
-    <svg class="balloon b3" style="left:22px;top:250px;width:58px;opacity:.75" viewBox="0 0 86 150">
-      <path d="M43 96 q 6 26 -2 50" fill="none" stroke="#c9a2b8" stroke-width="1.6" opacity=".6"/>
-      <ellipse cx="43" cy="52" rx="34" ry="42" fill="#b98cff" opacity=".9"/>
-      <ellipse cx="33" cy="40" rx="9" ry="13" fill="#dcc8ff" opacity=".7"/>
-      <path d="M43 94 l -7 9 l 14 0 z" fill="#8f63d6"/>
-    </svg>
-  </div>
 
-  <header class="hdr">
-    <p class="kicker">عيد ميلاد سعيد</p>
-    <h1 class="name" id="name">نور</h1>
-    <p class="age" id="age">٢٤ سنة</p>
-    <p class="reveal" id="reveal">كل سنة بخير يا <b id="revealName">نور</b><br>وعقبال <b id="revealAge">١٠٠</b> سنة 🎉</p>
-  </header>
+    <!-- balloons -->
+    <div class="balloons" aria-hidden="true">
+      <svg class="balloon" style="left:-14px;top:150px;width:86px" viewBox="0 0 86 150">
+        <path d="M43 96 q 6 26 -2 50" fill="none" stroke="#c9a2b8" stroke-width="1.6" opacity=".7" />
+        <ellipse cx="43" cy="52" rx="34" ry="42" fill="#ff8fb0" opacity=".95" />
+        <ellipse cx="33" cy="40" rx="9" ry="13" fill="#ffc2d4" opacity=".75" />
+        <path d="M43 94 l -7 9 l 14 0 z" fill="#e06c8f" />
+      </svg>
+      <svg class="balloon b2" style="right:-16px;top:186px;width:76px" viewBox="0 0 86 150">
+        <path d="M43 96 q 6 26 -2 50" fill="none" stroke="#c9a2b8" stroke-width="1.6" opacity=".7" />
+        <ellipse cx="43" cy="52" rx="34" ry="42" fill="#ffcf7a" opacity=".95" />
+        <ellipse cx="33" cy="40" rx="9" ry="13" fill="#fff0cc" opacity=".8" />
+        <path d="M43 94 l -7 9 l 14 0 z" fill="#d9a44e" />
+      </svg>
+      <svg class="balloon b3" style="left:22px;top:250px;width:58px;opacity:.75" viewBox="0 0 86 150">
+        <path d="M43 96 q 6 26 -2 50" fill="none" stroke="#c9a2b8" stroke-width="1.6" opacity=".6" />
+        <ellipse cx="43" cy="52" rx="34" ry="42" fill="#b98cff" opacity=".9" />
+        <ellipse cx="33" cy="40" rx="9" ry="13" fill="#dcc8ff" opacity=".7" />
+        <path d="M43 94 l -7 9 l 14 0 z" fill="#8f63d6" />
+      </svg>
+    </div>
 
-  <!-- ============ scene ============ -->
-  <div class="scene">
-    <svg class="walker-svg" viewBox="66 70 298 500" preserveAspectRatio="xMidYMax meet" aria-label="شخصية كرتونية تحمل تورتة">
-      <defs>
-        <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ffb066" stop-opacity=".34"/>
-          <stop offset="55%" stop-color="#ff8f5e" stop-opacity=".12"/>
-          <stop offset="100%" stop-color="#ff8f5e" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="tier1" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fff3dd"/><stop offset="100%" stop-color="#f2d9b6"/>
-        </linearGradient>
-        <linearGradient id="tier2" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#ffd9e2"/><stop offset="100%" stop-color="#f6bccb"/>
-        </linearGradient>
-        <linearGradient id="tier3" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fff3dd"/><stop offset="100%" stop-color="#f4dcbb"/>
-        </linearGradient>
-        <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#7c2b4a"/><stop offset="100%" stop-color="#4d1730"/>
-        </linearGradient>
-        <radialGradient id="candleGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ffd489" stop-opacity=".55"/>
-          <stop offset="100%" stop-color="#ffd489" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
+    <header class="hdr">
+      <p class="kicker">Happy Birthday</p>
+      <h1 class="name" id="name">Nada</h1>
+      <p class="age" id="age">24</p>
+      <p class="reveal" id="reveal">كل سنة بخير يا <b id="revealName">ندا</b><br>وعقبال <b id="revealAge">١٠٠</b> سنة 🎉
+      </p>
+    </header>
 
-      <ellipse cx="215" cy="512" rx="165" ry="74" fill="url(#floorGlow)"/>
+    <!-- ============ scene ============ -->
+    <div class="scene">
+      <svg class="walker-svg" viewBox="66 70 298 500" preserveAspectRatio="xMidYMax meet"
+        aria-label="شخصية كرتونية تحمل تورتة">
+        <defs>
+          <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffb066" stop-opacity=".34" />
+            <stop offset="55%" stop-color="#ff8f5e" stop-opacity=".12" />
+            <stop offset="100%" stop-color="#ff8f5e" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="tier1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff3dd" />
+            <stop offset="100%" stop-color="#f2d9b6" />
+          </linearGradient>
+          <linearGradient id="tier2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffd9e2" />
+            <stop offset="100%" stop-color="#f6bccb" />
+          </linearGradient>
+          <linearGradient id="tier3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff3dd" />
+            <stop offset="100%" stop-color="#f4dcbb" />
+          </linearGradient>
+          <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7c2b4a" />
+            <stop offset="100%" stop-color="#4d1730" />
+          </linearGradient>
+          <radialGradient id="candleGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffd489" stop-opacity=".55" />
+            <stop offset="100%" stop-color="#ffd489" stop-opacity="0" />
+          </radialGradient>
+        </defs>
 
-      <g class="walker">
-        <g class="rig-walk">
-          <g class="rig-breathe">
-            <g class="rig-sway">
-              <!-- ================= BOY ================= -->
-              <g class="char char-boy" id="boy">
-                <!-- legs (behind the cake) -->
-                <g class="legs">
-                  <rect x="188" y="404" width="25" height="70" rx="12" fill="#17161c" stroke="#241b18" stroke-width="6.5"/>
-                  <rect x="217" y="404" width="25" height="70" rx="12" fill="#17161c" stroke="#241b18" stroke-width="6.5"/>
-                  <ellipse cx="199" cy="474" rx="19" ry="10" fill="#100f14" stroke="#241b18" stroke-width="6.5"/>
-                  <ellipse cx="231" cy="474" rx="19" ry="10" fill="#100f14" stroke="#241b18" stroke-width="6.5"/>
-                </g>
+        <ellipse cx="215" cy="512" rx="165" ry="74" fill="url(#floorGlow)" />
 
-                <!-- torso: black suit jacket -->
-                <path d="M 215 256
+        <g class="walker">
+          <g class="rig-walk">
+            <g class="rig-breathe">
+              <g class="rig-sway">
+                <!-- ================= BOY ================= -->
+                <g class="char char-boy" id="boy">
+                  <!-- legs (behind the cake) -->
+                  <g class="legs">
+                    <rect x="188" y="404" width="25" height="70" rx="12" fill="#17161c" stroke="#241b18"
+                      stroke-width="6.5" />
+                    <rect x="217" y="404" width="25" height="70" rx="12" fill="#17161c" stroke="#241b18"
+                      stroke-width="6.5" />
+                    <ellipse cx="199" cy="474" rx="19" ry="10" fill="#100f14" stroke="#241b18" stroke-width="6.5" />
+                    <ellipse cx="231" cy="474" rx="19" ry="10" fill="#100f14" stroke="#241b18" stroke-width="6.5" />
+                  </g>
+
+                  <!-- torso: black suit jacket -->
+                  <path d="M 215 256
                          C 196 256, 176 262, 166 272
                          C 158 281, 155 310, 155 342
                          C 155 380, 157 412, 160 442
                          L 270 442
                          C 273 412, 275 380, 275 342
                          C 275 310, 272 281, 264 272
-                         C 254 262, 234 256, 215 256 Z"
-                      fill="#1b1a20" stroke="#241b18" stroke-width="7" stroke-linejoin="round"/>
+                         C 254 262, 234 256, 215 256 Z" fill="#1b1a20" stroke="#241b18" stroke-width="7"
+                    stroke-linejoin="round" />
 
-                <!-- shirt -->
-                <path d="M 215 256 L 197 264 L 191 442 L 239 442 L 233 264 Z" fill="#fbfaf6"/>
-                <path d="M 197 264 L 215 292 L 233 264 Z" fill="#e8c39d"/>
-                <path d="M 197 264 L 210 281 L 199 287 L 191 268 Z" fill="#fbfaf6" stroke="#241b18" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M 233 264 L 220 281 L 231 287 L 239 268 Z" fill="#fbfaf6" stroke="#241b18" stroke-width="4" stroke-linejoin="round"/>
-                <line x1="215" y1="294" x2="215" y2="442" stroke="#e6e4db" stroke-width="3"/>
-                <g fill="#241b18"><circle cx="215" cy="308" r="4.2"/><circle cx="215" cy="336" r="4.2"/>
-                  <circle cx="215" cy="364" r="4.2"/><circle cx="215" cy="392" r="4.2"/><circle cx="215" cy="420" r="4.2"/></g>
-                <!-- lapels -->
-                <path d="M 194 268 C 196 292, 201 314, 205 334 L 195 337 C 190 314, 187 292, 187 272 Z"
-                      fill="#2c2b35" stroke="#241b18" stroke-width="4.5" stroke-linejoin="round"/>
-                <path d="M 236 268 C 234 292, 229 314, 225 334 L 235 337 C 240 314, 243 292, 243 272 Z"
-                      fill="#2c2b35" stroke="#241b18" stroke-width="4.5" stroke-linejoin="round"/>
+                  <!-- shirt -->
+                  <path d="M 215 256 L 197 264 L 191 442 L 239 442 L 233 264 Z" fill="#fbfaf6" />
+                  <path d="M 197 264 L 215 292 L 233 264 Z" fill="#e8c39d" />
+                  <path d="M 197 264 L 210 281 L 199 287 L 191 268 Z" fill="#fbfaf6" stroke="#241b18" stroke-width="4"
+                    stroke-linejoin="round" />
+                  <path d="M 233 264 L 220 281 L 231 287 L 239 268 Z" fill="#fbfaf6" stroke="#241b18" stroke-width="4"
+                    stroke-linejoin="round" />
+                  <line x1="215" y1="294" x2="215" y2="442" stroke="#e6e4db" stroke-width="3" />
+                  <g fill="#241b18">
+                    <circle cx="215" cy="308" r="4.2" />
+                    <circle cx="215" cy="336" r="4.2" />
+                    <circle cx="215" cy="364" r="4.2" />
+                    <circle cx="215" cy="392" r="4.2" />
+                    <circle cx="215" cy="420" r="4.2" />
+                  </g>
+                  <!-- lapels -->
+                  <path d="M 194 268 C 196 292, 201 314, 205 334 L 195 337 C 190 314, 187 292, 187 272 Z" fill="#2c2b35"
+                    stroke="#241b18" stroke-width="4.5" stroke-linejoin="round" />
+                  <path d="M 236 268 C 234 292, 229 314, 225 334 L 235 337 C 240 314, 243 292, 243 272 Z" fill="#2c2b35"
+                    stroke="#241b18" stroke-width="4.5" stroke-linejoin="round" />
 
-                <!-- arms: rigid bell sleeves rotating about the shoulder -->
-                <g class="arm arm-l">
-                  <line x1="168" y1="278" x2="152" y2="318" stroke="#241b18" stroke-width="31" stroke-linecap="round"/>
-                  <line x1="168" y1="278" x2="152" y2="318" stroke="#1b1a20" stroke-width="24" stroke-linecap="round"/>
-                  <circle cx="148" cy="324" r="14" fill="#efbf96" stroke="#241b18" stroke-width="6"/>
-                </g>
-                <g class="arm arm-r">
-                  <line x1="262" y1="278" x2="278" y2="318" stroke="#241b18" stroke-width="31" stroke-linecap="round"/>
-                  <line x1="262" y1="278" x2="278" y2="318" stroke="#1b1a20" stroke-width="24" stroke-linecap="round"/>
-                  <circle cx="282" cy="324" r="14" fill="#efbf96" stroke="#241b18" stroke-width="6"/>
-                </g>
+                  <!-- arms: rigid bell sleeves rotating about the shoulder -->
+                  <g class="arm arm-l">
+                    <line x1="168" y1="278" x2="152" y2="318" stroke="#241b18" stroke-width="31"
+                      stroke-linecap="round" />
+                    <line x1="168" y1="278" x2="152" y2="318" stroke="#1b1a20" stroke-width="24"
+                      stroke-linecap="round" />
+                    <circle cx="148" cy="324" r="14" fill="#efbf96" stroke="#241b18" stroke-width="6" />
+                  </g>
+                  <g class="arm arm-r">
+                    <line x1="262" y1="278" x2="278" y2="318" stroke="#241b18" stroke-width="31"
+                      stroke-linecap="round" />
+                    <line x1="262" y1="278" x2="278" y2="318" stroke="#1b1a20" stroke-width="24"
+                      stroke-linecap="round" />
+                    <circle cx="282" cy="324" r="14" fill="#efbf96" stroke="#241b18" stroke-width="6" />
+                  </g>
 
-                <!-- neck -->
-                <path d="M 190 220 L 240 220 L 240 262 L 190 262 Z" fill="#dfa87a"/>
+                  <!-- neck -->
+                  <path d="M 190 220 L 240 220 L 240 262 L 190 262 Z" fill="#dfa87a" />
 
-                <!-- ears -->
-                <ellipse cx="131" cy="174" rx="12" ry="17" fill="#efbf96" stroke="#241b18" stroke-width="6"/>
-                <ellipse cx="299" cy="174" rx="12" ry="17" fill="#efbf96" stroke="#241b18" stroke-width="6"/>
+                  <!-- ears -->
+                  <ellipse cx="131" cy="174" rx="12" ry="17" fill="#efbf96" stroke="#241b18" stroke-width="6" />
+                  <ellipse cx="299" cy="174" rx="12" ry="17" fill="#efbf96" stroke="#241b18" stroke-width="6" />
 
-                <!-- head -->
-                <path d="M 131 156
+                  <!-- head -->
+                  <path d="M 131 156
                          C 131 110, 160 82, 215 82
                          C 270 82, 299 110, 299 156
                          C 299 184, 292 206, 278 222
                          C 264 238, 242 246, 215 246
                          C 188 246, 166 238, 152 222
-                         C 138 206, 131 184, 131 156 Z"
-                      fill="#efbf96" stroke="#241b18" stroke-width="7.5" stroke-linejoin="round"/>
+                         C 138 206, 131 184, 131 156 Z" fill="#efbf96" stroke="#241b18" stroke-width="7.5"
+                    stroke-linejoin="round" />
 
-                <!-- beard: trimmed, runs from the hairline along the jaw to the chin -->
-                <path d="M 136 150
+                  <!-- beard: trimmed, runs from the hairline along the jaw to the chin -->
+                  <path d="M 136 150
                          C 136 174, 141 196, 150 212
                          C 160 230, 184 244, 215 246
                          C 246 244, 270 230, 280 212
@@ -537,42 +1263,45 @@ body{
                          C 228 225, 222 229, 215 229
                          C 208 229, 202 225, 198 217
                          C 192 220, 179 216, 164 206
-                         C 149 196, 140 178, 136 150 Z"
-                      fill="#3b2b23" stroke="#241b18" stroke-width="5" stroke-linejoin="round"/>
-                <!-- moustache -->
-                <path d="M 193 187 C 200 180, 208 182, 215 186 C 222 182, 230 180, 237 187
-                         C 232 195, 223 197, 215 193 C 207 197, 198 195, 193 187 Z"
-                      fill="#33251e" stroke="#241b18" stroke-width="3.6" stroke-linejoin="round"/>
+                         C 149 196, 140 178, 136 150 Z" fill="#3b2b23" stroke="#241b18" stroke-width="5"
+                    stroke-linejoin="round" />
+                  <!-- moustache -->
+                  <path d="M 193 187 C 200 180, 208 182, 215 186 C 222 182, 230 180, 237 187
+                         C 232 195, 223 197, 215 193 C 207 197, 198 195, 193 187 Z" fill="#33251e" stroke="#241b18"
+                    stroke-width="3.6" stroke-linejoin="round" />
 
-                <!-- smile -->
-                <path d="M 202 191 C 208 207, 222 207, 228 191 C 220 197, 210 197, 202 191 Z"
-                      fill="#7d3b38" stroke="#241b18" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M 204.5 192.5 C 210 196, 220 196, 225.5 192.5 L 223.5 197 C 218 200, 212 200, 206.5 197 Z"
-                      fill="#fffaf2"/>
+                  <!-- smile -->
+                  <path d="M 202 191 C 208 207, 222 207, 228 191 C 220 197, 210 197, 202 191 Z" fill="#7d3b38"
+                    stroke="#241b18" stroke-width="4" stroke-linejoin="round" />
+                  <path d="M 204.5 192.5 C 210 196, 220 196, 225.5 192.5 L 223.5 197 C 218 200, 212 200, 206.5 197 Z"
+                    fill="#fffaf2" />
 
-                <!-- nose -->
-                <path d="M 212 178 C 209 185, 211 189, 216 189" fill="none" stroke="#cf9870" stroke-width="4.5" stroke-linecap="round"/>
+                  <!-- nose -->
+                  <path d="M 212 178 C 209 185, 211 189, 216 189" fill="none" stroke="#cf9870" stroke-width="4.5"
+                    stroke-linecap="round" />
 
-                <!-- eyebrows -->
-                <path d="M 169 127 C 177 121, 189 120, 198 124" fill="none" stroke="#241b18" stroke-width="9" stroke-linecap="round"/>
-                <path d="M 261 127 C 253 121, 241 120, 232 124" fill="none" stroke="#241b18" stroke-width="9" stroke-linecap="round"/>
+                  <!-- eyebrows -->
+                  <path d="M 169 127 C 177 121, 189 120, 198 124" fill="none" stroke="#241b18" stroke-width="9"
+                    stroke-linecap="round" />
+                  <path d="M 261 127 C 253 121, 241 120, 232 124" fill="none" stroke="#241b18" stroke-width="9"
+                    stroke-linecap="round" />
 
-                <!-- eyes -->
-                <g class="eyes">
-                  <g class="look">
-                    <path d="M 170 158 C 170 146, 178 139, 188 139 C 198 139, 205 148, 205 160
-                             C 205 173, 197 182, 188 182 C 178 182, 170 170, 170 158 Z" fill="#241b18"/>
-                    <path d="M 260 158 C 260 146, 252 139, 242 139 C 232 139, 225 148, 225 160
-                             C 225 173, 233 182, 242 182 C 252 182, 260 170, 260 158 Z" fill="#241b18"/>
-                    <circle cx="182" cy="152" r="5.6" fill="#ffffff" opacity=".95"/>
-                    <circle cx="195" cy="169" r="2.8" fill="#ffffff" opacity=".8"/>
-                    <circle cx="248" cy="152" r="5.6" fill="#ffffff" opacity=".95"/>
-                    <circle cx="235" cy="169" r="2.8" fill="#ffffff" opacity=".8"/>
+                  <!-- eyes -->
+                  <g class="eyes">
+                    <g class="look">
+                      <path d="M 170 158 C 170 146, 178 139, 188 139 C 198 139, 205 148, 205 160
+                             C 205 173, 197 182, 188 182 C 178 182, 170 170, 170 158 Z" fill="#241b18" />
+                      <path d="M 260 158 C 260 146, 252 139, 242 139 C 232 139, 225 148, 225 160
+                             C 225 173, 233 182, 242 182 C 252 182, 260 170, 260 158 Z" fill="#241b18" />
+                      <circle cx="182" cy="152" r="5.6" fill="#ffffff" opacity=".95" />
+                      <circle cx="195" cy="169" r="2.8" fill="#ffffff" opacity=".8" />
+                      <circle cx="248" cy="152" r="5.6" fill="#ffffff" opacity=".95" />
+                      <circle cx="235" cy="169" r="2.8" fill="#ffffff" opacity=".8" />
+                    </g>
                   </g>
-                </g>
 
-                <!-- hair: short sides, swept up and back at the front -->
-                <path d="M 130 152
+                  <!-- hair: short sides, swept up and back at the front -->
+                  <path d="M 130 152
                          C 126 118, 136 90, 156 74
                          C 172 60, 192 54, 210 56
                          C 226 46, 248 46, 258 58
@@ -581,60 +1310,72 @@ body{
                          C 292 136, 284 126, 272 120
                          C 256 112, 236 108, 216 108
                          C 196 108, 178 112, 164 122
-                         C 150 132, 138 142, 130 152 Z"
-                      fill="#241b18" stroke="#241b18" stroke-width="7" stroke-linejoin="round"/>
-                <!-- quiff: the lock that lifts off the forehead -->
-                <path d="M 186 116 C 182 96, 192 78, 212 70 C 226 64, 242 66, 252 74
-                         C 238 74, 224 82, 214 94 C 204 106, 198 112, 198 118 Z"
-                      fill="#2d2320" stroke="#241b18" stroke-width="5" stroke-linejoin="round"/>
-                <!-- sheen -->
-                <path d="M 190 92 C 204 84, 222 82, 236 86" fill="none" stroke="#4b3a32" stroke-width="4" stroke-linecap="round" opacity=".85"/>
-              </g>
-              <!-- ================= GIRL ================= -->
-              <g class="char char-girl" id="girl">
-                <g class="legs">
-                  <rect x="190" y="404" width="24" height="70" rx="12" fill="#2a2730" stroke="#241b18" stroke-width="6.5"/>
-                  <rect x="216" y="404" width="24" height="70" rx="12" fill="#2a2730" stroke="#241b18" stroke-width="6.5"/>
-                  <ellipse cx="200" cy="474" rx="19" ry="10" fill="#1c1a22" stroke="#241b18" stroke-width="6.5"/>
-                  <ellipse cx="230" cy="474" rx="19" ry="10" fill="#1c1a22" stroke="#241b18" stroke-width="6.5"/>
+                         C 150 132, 138 142, 130 152 Z" fill="#241b18" stroke="#241b18" stroke-width="7"
+                    stroke-linejoin="round" />
+                  <!-- quiff: the lock that lifts off the forehead -->
+                  <path d="M 186 116 C 182 96, 192 78, 212 70 C 226 64, 242 66, 252 74
+                         C 238 74, 224 82, 214 94 C 204 106, 198 112, 198 118 Z" fill="#2d2320" stroke="#241b18"
+                    stroke-width="5" stroke-linejoin="round" />
+                  <!-- sheen -->
+                  <path d="M 190 92 C 204 84, 222 82, 236 86" fill="none" stroke="#4b3a32" stroke-width="4"
+                    stroke-linecap="round" opacity=".85" />
                 </g>
+                <!-- ================= GIRL ================= -->
+                <g class="char char-girl" id="girl">
+                  <g class="legs">
+                    <rect x="190" y="404" width="24" height="70" rx="12" fill="#2a2730" stroke="#241b18"
+                      stroke-width="6.5" />
+                    <rect x="216" y="404" width="24" height="70" rx="12" fill="#2a2730" stroke="#241b18"
+                      stroke-width="6.5" />
+                    <ellipse cx="200" cy="474" rx="19" ry="10" fill="#1c1a22" stroke="#241b18" stroke-width="6.5" />
+                    <ellipse cx="230" cy="474" rx="19" ry="10" fill="#1c1a22" stroke="#241b18" stroke-width="6.5" />
+                  </g>
 
-                <!-- pleated skirt: kept narrower than the cake so nothing pokes out -->
-                <path d="M 176 380 L 254 380 L 266 444 L 164 444 Z" fill="#3b3641" stroke="#241b18" stroke-width="6.5" stroke-linejoin="round"/>
+                  <!-- pleated skirt: kept narrower than the cake so nothing pokes out -->
+                  <path d="M 176 380 L 254 380 L 266 444 L 164 444 Z" fill="#3b3641" stroke="#241b18" stroke-width="6.5"
+                    stroke-linejoin="round" />
 
-                <!-- shirt -->
-                <path d="M 215 256
+                  <!-- shirt -->
+                  <path d="M 215 256
                          C 198 256, 180 262, 171 272
                          C 164 281, 161 310, 161 342
                          C 161 366, 162 384, 164 398
                          L 266 398
                          C 268 384, 269 366, 269 342
                          C 269 310, 266 281, 259 272
-                         C 250 262, 232 256, 215 256 Z"
-                      fill="#fbfaf6" stroke="#241b18" stroke-width="7" stroke-linejoin="round"/>
-                <path d="M 197 264 L 212 282 L 201 288 L 192 268 Z" fill="#ffffff" stroke="#241b18" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M 233 264 L 218 282 L 229 288 L 238 268 Z" fill="#ffffff" stroke="#241b18" stroke-width="4" stroke-linejoin="round"/>
-                <!-- tie -->
-                <path d="M 215 280 L 207 292 L 212 306 L 218 306 L 223 292 Z" fill="#a8dbe4" stroke="#241b18" stroke-width="3.6" stroke-linejoin="round"/>
-                <path d="M 212 306 L 218 306 L 224 346 L 215 356 L 206 346 Z" fill="#a8dbe4" stroke="#241b18" stroke-width="3.6" stroke-linejoin="round"/>
+                         C 250 262, 232 256, 215 256 Z" fill="#fbfaf6" stroke="#241b18" stroke-width="7"
+                    stroke-linejoin="round" />
+                  <path d="M 197 264 L 212 282 L 201 288 L 192 268 Z" fill="#ffffff" stroke="#241b18" stroke-width="4"
+                    stroke-linejoin="round" />
+                  <path d="M 233 264 L 218 282 L 229 288 L 238 268 Z" fill="#ffffff" stroke="#241b18" stroke-width="4"
+                    stroke-linejoin="round" />
+                  <!-- tie -->
+                  <path d="M 215 280 L 207 292 L 212 306 L 218 306 L 223 292 Z" fill="#a8dbe4" stroke="#241b18"
+                    stroke-width="3.6" stroke-linejoin="round" />
+                  <path d="M 212 306 L 218 306 L 224 346 L 215 356 L 206 346 Z" fill="#a8dbe4" stroke="#241b18"
+                    stroke-width="3.6" stroke-linejoin="round" />
 
-                <!-- arms -->
-                <g class="arm arm-l">
-                  <line x1="170" y1="278" x2="154" y2="318" stroke="#241b18" stroke-width="31" stroke-linecap="round"/>
-                  <line x1="170" y1="278" x2="154" y2="318" stroke="#eef2f6" stroke-width="24" stroke-linecap="round"/>
-                  <circle cx="150" cy="324" r="14" fill="#fdf3ea" stroke="#241b18" stroke-width="6"/>
-                </g>
-                <g class="arm arm-r">
-                  <line x1="260" y1="278" x2="276" y2="318" stroke="#241b18" stroke-width="31" stroke-linecap="round"/>
-                  <line x1="260" y1="278" x2="276" y2="318" stroke="#eef2f6" stroke-width="24" stroke-linecap="round"/>
-                  <circle cx="280" cy="324" r="14" fill="#fdf3ea" stroke="#241b18" stroke-width="6"/>
-                </g>
+                  <!-- arms -->
+                  <g class="arm arm-l">
+                    <line x1="170" y1="278" x2="154" y2="318" stroke="#241b18" stroke-width="31"
+                      stroke-linecap="round" />
+                    <line x1="170" y1="278" x2="154" y2="318" stroke="#eef2f6" stroke-width="24"
+                      stroke-linecap="round" />
+                    <circle cx="150" cy="324" r="14" fill="#fdf3ea" stroke="#241b18" stroke-width="6" />
+                  </g>
+                  <g class="arm arm-r">
+                    <line x1="260" y1="278" x2="276" y2="318" stroke="#241b18" stroke-width="31"
+                      stroke-linecap="round" />
+                    <line x1="260" y1="278" x2="276" y2="318" stroke="#eef2f6" stroke-width="24"
+                      stroke-linecap="round" />
+                    <circle cx="280" cy="324" r="14" fill="#fdf3ea" stroke="#241b18" stroke-width="6" />
+                  </g>
 
-                <!-- neck -->
-                <path d="M 198 226 L 232 226 L 232 262 L 198 262 Z" fill="#f4e3d6"/>
+                  <!-- neck -->
+                  <path d="M 198 226 L 232 226 L 232 262 L 198 262 Z" fill="#f4e3d6" />
 
-                <!-- hair: back mass with soft locks down to the shoulders -->
-                <path class="hair-back" d="M 122 178
+                  <!-- hair: back mass with soft locks down to the shoulders -->
+                  <path class="hair-back" d="M 122 178
                          C 118 120, 146 70, 215 66
                          C 284 70, 312 120, 308 178
                          C 306 206, 302 232, 296 252
@@ -646,462 +1387,545 @@ body{
                          C 170 200, 168 226, 164 250
                          C 156 242, 150 226, 148 206
                          C 146 224, 142 244, 134 252
-                         C 128 232, 124 206, 122 178 Z"
-                      fill="#f2c65b" stroke="#241b18" stroke-width="7" stroke-linejoin="round"/>
+                         C 128 232, 124 206, 122 178 Z" fill="#f2c65b" stroke="#241b18" stroke-width="7"
+                    stroke-linejoin="round" />
 
-                <!-- ears -->
-                <ellipse cx="133" cy="178" rx="11" ry="15" fill="#fdf3ea" stroke="#241b18" stroke-width="6"/>
-                <ellipse cx="297" cy="178" rx="11" ry="15" fill="#fdf3ea" stroke="#241b18" stroke-width="6"/>
+                  <!-- ears -->
+                  <ellipse cx="133" cy="178" rx="11" ry="15" fill="#fdf3ea" stroke="#241b18" stroke-width="6" />
+                  <ellipse cx="297" cy="178" rx="11" ry="15" fill="#fdf3ea" stroke="#241b18" stroke-width="6" />
 
-                <!-- head -->
-                <path d="M 133 158
+                  <!-- head -->
+                  <path d="M 133 158
                          C 133 112, 161 82, 215 82
                          C 269 82, 297 112, 297 158
                          C 297 186, 289 208, 274 224
                          C 260 238, 240 246, 215 246
                          C 190 246, 170 238, 156 224
-                         C 141 208, 133 186, 133 158 Z"
-                      fill="#fdf3ea" stroke="#241b18" stroke-width="7.5" stroke-linejoin="round"/>
+                         C 141 208, 133 186, 133 158 Z" fill="#fdf3ea" stroke="#241b18" stroke-width="7.5"
+                    stroke-linejoin="round" />
 
-                <!-- cat ears -->
-                <g class="ear-l">
-                  <path d="M 146 112 C 138 86, 142 60, 156 50 C 170 42, 186 56, 190 80 C 193 97, 187 110, 178 114 Z"
-                        fill="#3a3138" stroke="#241b18" stroke-width="7" stroke-linejoin="round"/>
-                  <path d="M 155 102 C 150 82, 154 64, 162 57 C 170 51, 178 61, 181 77 C 183 89, 178 99, 172 103 Z"
-                        fill="#e888a6"/>
-                </g>
-                <g class="ear-r">
-                  <path d="M 284 112 C 292 86, 288 60, 274 50 C 260 42, 244 56, 240 80 C 237 97, 243 110, 252 114 Z"
-                        fill="#3a3138" stroke="#241b18" stroke-width="7" stroke-linejoin="round"/>
-                  <path d="M 275 102 C 280 82, 276 64, 268 57 C 260 51, 252 61, 249 77 C 247 89, 252 99, 258 103 Z"
-                        fill="#e888a6"/>
-                </g>
+                  <!-- cat ears -->
+                  <g class="ear-l">
+                    <path d="M 146 112 C 138 86, 142 60, 156 50 C 170 42, 186 56, 190 80 C 193 97, 187 110, 178 114 Z"
+                      fill="#3a3138" stroke="#241b18" stroke-width="7" stroke-linejoin="round" />
+                    <path d="M 155 102 C 150 82, 154 64, 162 57 C 170 51, 178 61, 181 77 C 183 89, 178 99, 172 103 Z"
+                      fill="#e888a6" />
+                  </g>
+                  <g class="ear-r">
+                    <path d="M 284 112 C 292 86, 288 60, 274 50 C 260 42, 244 56, 240 80 C 237 97, 243 110, 252 114 Z"
+                      fill="#3a3138" stroke="#241b18" stroke-width="7" stroke-linejoin="round" />
+                    <path d="M 275 102 C 280 82, 276 64, 268 57 C 260 51, 252 61, 249 77 C 247 89, 252 99, 258 103 Z"
+                      fill="#e888a6" />
+                  </g>
 
-                <!-- front locks framing the face -->
-                <path d="M 136 132 C 128 158, 126 184, 130 206 C 137 213, 146 211, 150 203 C 147 182, 148 158, 152 138 Z"
-                      fill="#f2c65b" stroke="#241b18" stroke-width="6.5" stroke-linejoin="round"/>
-                <path d="M 294 132 C 302 158, 304 184, 300 206 C 293 213, 284 211, 280 203 C 283 182, 282 158, 278 138 Z"
-                      fill="#f2c65b" stroke="#241b18" stroke-width="6.5" stroke-linejoin="round"/>
+                  <!-- front locks framing the face -->
+                  <path
+                    d="M 136 132 C 128 158, 126 184, 130 206 C 137 213, 146 211, 150 203 C 147 182, 148 158, 152 138 Z"
+                    fill="#f2c65b" stroke="#241b18" stroke-width="6.5" stroke-linejoin="round" />
+                  <path
+                    d="M 294 132 C 302 158, 304 184, 300 206 C 293 213, 284 211, 280 203 C 283 182, 282 158, 278 138 Z"
+                    fill="#f2c65b" stroke="#241b18" stroke-width="6.5" stroke-linejoin="round" />
 
-                <!-- fringe: a clean cap with a soft arc, locks suggested by two lines -->
-                <path d="M 132 150
+                  <!-- fringe: a clean cap with a soft arc, locks suggested by two lines -->
+                  <path d="M 132 150
                          C 128 104, 156 74, 215 74
                          C 274 74, 302 104, 298 150
                          C 287 131, 259 122, 215 122
-                         C 171 122, 143 131, 132 150 Z"
-                      fill="#f2c65b" stroke="#241b18" stroke-width="7" stroke-linejoin="round"/>
-                <path d="M 182 126 C 179 134, 176 140, 172 145" fill="none" stroke="#e0ac3c" stroke-width="4" stroke-linecap="round" opacity=".85"/>
-                <path d="M 248 126 C 251 134, 254 140, 258 145" fill="none" stroke="#e0ac3c" stroke-width="4" stroke-linecap="round" opacity=".85"/>
-                <path d="M 172 96 C 188 84, 210 78, 228 80" fill="none" stroke="#f9dd92" stroke-width="5.5" stroke-linecap="round" opacity=".9"/>
+                         C 171 122, 143 131, 132 150 Z" fill="#f2c65b" stroke="#241b18" stroke-width="7"
+                    stroke-linejoin="round" />
+                  <path d="M 182 126 C 179 134, 176 140, 172 145" fill="none" stroke="#e0ac3c" stroke-width="4"
+                    stroke-linecap="round" opacity=".85" />
+                  <path d="M 248 126 C 251 134, 254 140, 258 145" fill="none" stroke="#e0ac3c" stroke-width="4"
+                    stroke-linecap="round" opacity=".85" />
+                  <path d="M 172 96 C 188 84, 210 78, 228 80" fill="none" stroke="#f9dd92" stroke-width="5.5"
+                    stroke-linecap="round" opacity=".9" />
 
-                <!-- side bow -->
-                <g class="ribbon">
-                  <path d="M 148 148 C 135 141, 126 149, 130 161 C 134 172, 146 174, 152 165 Z"
-                        fill="#f18aa8" stroke="#241b18" stroke-width="5" stroke-linejoin="round"/>
-                  <path d="M 154 152 C 166 144, 175 150, 172 162 C 169 173, 157 175, 151 165 Z"
-                        fill="#f18aa8" stroke="#241b18" stroke-width="5" stroke-linejoin="round"/>
-                  <circle cx="151" cy="159" r="5.2" fill="#f7a8c0" stroke="#241b18" stroke-width="3.4"/>
+                  <!-- side bow -->
+                  <g class="ribbon">
+                    <path d="M 148 148 C 135 141, 126 149, 130 161 C 134 172, 146 174, 152 165 Z" fill="#f18aa8"
+                      stroke="#241b18" stroke-width="5" stroke-linejoin="round" />
+                    <path d="M 154 152 C 166 144, 175 150, 172 162 C 169 173, 157 175, 151 165 Z" fill="#f18aa8"
+                      stroke="#241b18" stroke-width="5" stroke-linejoin="round" />
+                    <circle cx="151" cy="159" r="5.2" fill="#f7a8c0" stroke="#241b18" stroke-width="3.4" />
+                  </g>
+
+                  <!-- eyebrows -->
+
+
+                  <!-- eyes -->
+                  <g class="eyes">
+                    <g class="look">
+                      <path d="M 172 158 C 172 147, 180 140, 189 140 C 199 140, 205 149, 205 160
+                             C 205 172, 198 180, 189 180 C 180 180, 172 169, 172 158 Z" fill="#241b18" />
+                      <path d="M 258 158 C 258 147, 250 140, 241 140 C 231 140, 225 149, 225 160
+                             C 225 172, 232 180, 241 180 C 250 180, 258 169, 258 158 Z" fill="#241b18" />
+                      <circle cx="183" cy="153" r="5.2" fill="#ffffff" opacity=".95" />
+                      <circle cx="196" cy="169" r="2.6" fill="#ffffff" opacity=".8" />
+                      <circle cx="247" cy="153" r="5.2" fill="#ffffff" opacity=".95" />
+                      <circle cx="234" cy="169" r="2.6" fill="#ffffff" opacity=".8" />
+                    </g>
+                  </g>
+
+                  <!-- w mouth -->
+                  <path d="M 205 202 C 209 198, 212 198, 215 202 C 218 198, 221 198, 225 202" fill="none"
+                    stroke="#241b18" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+                <!-- ================= TABLE ================= -->
+                <g class="table">
+                  <path d="M 112 492 L 318 492 L 296 552 Q 215 562 134 552 Z" fill="url(#cloth)" stroke="#241b18"
+                    stroke-width="7" stroke-linejoin="round" />
+                  <path d="M 118 514 Q 215 525 312 514" fill="none" stroke="#e8b36a" stroke-width="3.5" opacity=".7" />
+                  <path d="M 128 538 Q 215 549 302 538" fill="none" stroke="#e8b36a" stroke-width="3.5" opacity=".5" />
+                  <ellipse cx="215" cy="492" rx="103" ry="15" fill="#a03d61" stroke="#241b18" stroke-width="7" />
                 </g>
 
-                <!-- eyebrows -->
-                
+                <!-- ================= CAKE ================= -->
+                <g class="cake">
+                  <ellipse cx="215" cy="488" rx="80" ry="10" fill="#3a1224" opacity=".5" />
 
-                <!-- eyes -->
-                <g class="eyes">
-                  <g class="look">
-                    <path d="M 172 158 C 172 147, 180 140, 189 140 C 199 140, 205 149, 205 160
-                             C 205 172, 198 180, 189 180 C 180 180, 172 169, 172 158 Z" fill="#241b18"/>
-                    <path d="M 258 158 C 258 147, 250 140, 241 140 C 231 140, 225 149, 225 160
-                             C 225 172, 232 180, 241 180 C 250 180, 258 169, 258 158 Z" fill="#241b18"/>
-                    <circle cx="183" cy="153" r="5.2" fill="#ffffff" opacity=".95"/>
-                    <circle cx="196" cy="169" r="2.6" fill="#ffffff" opacity=".8"/>
-                    <circle cx="247" cy="153" r="5.2" fill="#ffffff" opacity=".95"/>
-                    <circle cx="234" cy="169" r="2.6" fill="#ffffff" opacity=".8"/>
+                  <!-- tier 1 -->
+                  <path d="M 140 448 L 290 448 L 290 484 Q 290 492 282 492 L 148 492 Q 140 492 140 484 Z"
+                    fill="url(#tier1)" stroke="#241b18" stroke-width="6.5" stroke-linejoin="round" />
+                  <path d="M 143 450 q 15 21 30 0 q 15 21 30 0 q 15 21 30 0 q 15 21 30 0 q 9 13 18 0" fill="none"
+                    stroke="#f6cdd9" stroke-width="11" stroke-linecap="round" />
+                  <ellipse cx="215" cy="448" rx="75" ry="7" fill="#f7e6cb" stroke="#241b18" stroke-width="6.5" />
+
+                  <!-- tier 2 -->
+                  <path d="M 159 410 L 271 410 L 271 440 Q 271 448 263 448 L 167 448 Q 159 448 159 440 Z"
+                    fill="url(#tier2)" stroke="#241b18" stroke-width="6.5" stroke-linejoin="round" />
+                  <path d="M 162 412 q 14 19 27 0 q 14 19 27 0 q 14 19 27 0 q 14 19 28 0" fill="none" stroke="#fff6e4"
+                    stroke-width="10" stroke-linecap="round" />
+                  <ellipse cx="215" cy="410" rx="56" ry="6" fill="#f3c9d6" stroke="#241b18" stroke-width="6.5" />
+
+                  <!-- tier 3 -->
+                  <path d="M 178 376 L 252 376 L 252 402 Q 252 410 244 410 L 186 410 Q 178 410 178 402 Z"
+                    fill="url(#tier3)" stroke="#241b18" stroke-width="6.5" stroke-linejoin="round" />
+                  <path d="M 181 378 q 12 16 23 0 q 12 16 23 0 q 12 16 24 0" fill="none" stroke="#f6cdd9"
+                    stroke-width="9" stroke-linecap="round" />
+                  <ellipse cx="215" cy="376" rx="37" ry="6" fill="#f7e6cb" stroke="#241b18" stroke-width="6.5" />
+
+                  <!-- sprinkles -->
+                  <g stroke="none">
+                    <circle cx="152" cy="472" r="2.5" fill="#ff9fbb" />
+                    <circle cx="180" cy="478" r="2.5" fill="#8fd6e6" />
+                    <circle cx="208" cy="481" r="2.5" fill="#ffd479" />
+                    <circle cx="238" cy="479" r="2.5" fill="#ff9fbb" />
+                    <circle cx="266" cy="474" r="2.5" fill="#8fd6e6" />
+                    <circle cx="282" cy="466" r="2.5" fill="#ffd479" />
+                    <circle cx="172" cy="432" r="2.3" fill="#ffd479" />
+                    <circle cx="198" cy="437" r="2.3" fill="#ff9fbb" />
+                    <circle cx="234" cy="435" r="2.3" fill="#8fd6e6" />
+                    <circle cx="258" cy="429" r="2.3" fill="#ffd479" />
+                    <circle cx="192" cy="394" r="2.1" fill="#8fd6e6" />
+                    <circle cx="238" cy="394" r="2.1" fill="#ff9fbb" />
                   </g>
-                </g>
 
-                <!-- w mouth -->
-                <path d="M 205 202 C 209 198, 212 198, 215 202 C 218 198, 221 198, 225 202"
-                      fill="none" stroke="#241b18" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </g>
-              <!-- ================= TABLE ================= -->
-              <g class="table">
-                <path d="M 112 492 L 318 492 L 296 552 Q 215 562 134 552 Z"
-                      fill="url(#cloth)" stroke="#241b18" stroke-width="7" stroke-linejoin="round"/>
-                <path d="M 118 514 Q 215 525 312 514" fill="none" stroke="#e8b36a" stroke-width="3.5" opacity=".7"/>
-                <path d="M 128 538 Q 215 549 302 538" fill="none" stroke="#e8b36a" stroke-width="3.5" opacity=".5"/>
-                <ellipse cx="215" cy="492" rx="103" ry="15" fill="#a03d61" stroke="#241b18" stroke-width="7"/>
-              </g>
-
-              <!-- ================= CAKE ================= -->
-              <g class="cake">
-                <ellipse cx="215" cy="488" rx="80" ry="10" fill="#3a1224" opacity=".5"/>
-
-                <!-- tier 1 -->
-                <path d="M 140 448 L 290 448 L 290 484 Q 290 492 282 492 L 148 492 Q 140 492 140 484 Z"
-                      fill="url(#tier1)" stroke="#241b18" stroke-width="6.5" stroke-linejoin="round"/>
-                <path d="M 143 450 q 15 21 30 0 q 15 21 30 0 q 15 21 30 0 q 15 21 30 0 q 9 13 18 0"
-                      fill="none" stroke="#f6cdd9" stroke-width="11" stroke-linecap="round"/>
-                <ellipse cx="215" cy="448" rx="75" ry="7" fill="#f7e6cb" stroke="#241b18" stroke-width="6.5"/>
-
-                <!-- tier 2 -->
-                <path d="M 159 410 L 271 410 L 271 440 Q 271 448 263 448 L 167 448 Q 159 448 159 440 Z"
-                      fill="url(#tier2)" stroke="#241b18" stroke-width="6.5" stroke-linejoin="round"/>
-                <path d="M 162 412 q 14 19 27 0 q 14 19 27 0 q 14 19 27 0 q 14 19 28 0"
-                      fill="none" stroke="#fff6e4" stroke-width="10" stroke-linecap="round"/>
-                <ellipse cx="215" cy="410" rx="56" ry="6" fill="#f3c9d6" stroke="#241b18" stroke-width="6.5"/>
-
-                <!-- tier 3 -->
-                <path d="M 178 376 L 252 376 L 252 402 Q 252 410 244 410 L 186 410 Q 178 410 178 402 Z"
-                      fill="url(#tier3)" stroke="#241b18" stroke-width="6.5" stroke-linejoin="round"/>
-                <path d="M 181 378 q 12 16 23 0 q 12 16 23 0 q 12 16 24 0"
-                      fill="none" stroke="#f6cdd9" stroke-width="9" stroke-linecap="round"/>
-                <ellipse cx="215" cy="376" rx="37" ry="6" fill="#f7e6cb" stroke="#241b18" stroke-width="6.5"/>
-
-                <!-- sprinkles -->
-                <g stroke="none">
-                  <circle cx="152" cy="472" r="2.5" fill="#ff9fbb"/><circle cx="180" cy="478" r="2.5" fill="#8fd6e6"/>
-                  <circle cx="208" cy="481" r="2.5" fill="#ffd479"/><circle cx="238" cy="479" r="2.5" fill="#ff9fbb"/>
-                  <circle cx="266" cy="474" r="2.5" fill="#8fd6e6"/><circle cx="282" cy="466" r="2.5" fill="#ffd479"/>
-                  <circle cx="172" cy="432" r="2.3" fill="#ffd479"/><circle cx="198" cy="437" r="2.3" fill="#ff9fbb"/>
-                  <circle cx="234" cy="435" r="2.3" fill="#8fd6e6"/><circle cx="258" cy="429" r="2.3" fill="#ffd479"/>
-                  <circle cx="192" cy="394" r="2.1" fill="#8fd6e6"/><circle cx="238" cy="394" r="2.1" fill="#ff9fbb"/>
-                </g>
-
-                <!-- candles -->
-                <g class="candles">
-                  <g class="candle">
-                    <rect x="182.95" y="354" width="6.5" height="22" rx="3.2" fill="#fffdf8" stroke="#241b18" stroke-width="2.8"/>
-                    <rect x="182.95" y="358" width="6.5" height="5" fill="#ff9fbb"/>
-                    <circle class="glow" cx="186.2" cy="349" r="13" fill="url(#candleGlow)"/>
-                    <path class="flame" d="M 186.2 339 C 191.39999999999998 347, 191.39999999999998 353, 186.2 353 C 181.0 353, 181.0 347, 186.2 339 Z" fill="#ffd06a" stroke="#e8892f" stroke-width="2.1"/>
-                    <circle class="smoke" cx="186.2" cy="351" r="4.2" fill="#cfc7c0"/>
-                  </g>
-                  <g class="candle">
-                    <rect x="197.95" y="354" width="6.5" height="22" rx="3.2" fill="#fffdf8" stroke="#241b18" stroke-width="2.8"/>
-                    <rect x="197.95" y="358" width="6.5" height="5" fill="#8fd6e6"/>
-                    <circle class="glow" cx="201.2" cy="349" r="13" fill="url(#candleGlow)"/>
-                    <path class="flame" d="M 201.2 339 C 206.39999999999998 347, 206.39999999999998 353, 201.2 353 C 196.0 353, 196.0 347, 201.2 339 Z" fill="#ffd06a" stroke="#e8892f" stroke-width="2.1"/>
-                    <circle class="smoke" cx="201.2" cy="351" r="4.2" fill="#cfc7c0"/>
-                  </g>
-                  <g class="candle">
-                    <rect x="211.75" y="352" width="6.5" height="24" rx="3.2" fill="#fffdf8" stroke="#241b18" stroke-width="2.8"/>
-                    <rect x="211.75" y="356" width="6.5" height="5" fill="#ffd479"/>
-                    <circle class="glow" cx="215" cy="347" r="13" fill="url(#candleGlow)"/>
-                    <path class="flame" d="M 215 337 C 220.2 345, 220.2 351, 215 351 C 209.8 351, 209.8 345, 215 337 Z" fill="#ffd06a" stroke="#e8892f" stroke-width="2.1"/>
-                    <circle class="smoke" cx="215" cy="349" r="4.2" fill="#cfc7c0"/>
-                  </g>
-                  <g class="candle">
-                    <rect x="224.95" y="354" width="6.5" height="22" rx="3.2" fill="#fffdf8" stroke="#241b18" stroke-width="2.8"/>
-                    <rect x="224.95" y="358" width="6.5" height="5" fill="#8fd6e6"/>
-                    <circle class="glow" cx="228.2" cy="349" r="13" fill="url(#candleGlow)"/>
-                    <path class="flame" d="M 228.2 339 C 233.39999999999998 347, 233.39999999999998 353, 228.2 353 C 223.0 353, 223.0 347, 228.2 339 Z" fill="#ffd06a" stroke="#e8892f" stroke-width="2.1"/>
-                    <circle class="smoke" cx="228.2" cy="351" r="4.2" fill="#cfc7c0"/>
-                  </g>
-                  <g class="candle">
-                    <rect x="239.95" y="354" width="6.5" height="22" rx="3.2" fill="#fffdf8" stroke="#241b18" stroke-width="2.8"/>
-                    <rect x="239.95" y="358" width="6.5" height="5" fill="#ff9fbb"/>
-                    <circle class="glow" cx="243.2" cy="349" r="13" fill="url(#candleGlow)"/>
-                    <path class="flame" d="M 243.2 339 C 248.39999999999998 347, 248.39999999999998 353, 243.2 353 C 238.0 353, 238.0 347, 243.2 339 Z" fill="#ffd06a" stroke="#e8892f" stroke-width="2.1"/>
-                    <circle class="smoke" cx="243.2" cy="351" r="4.2" fill="#cfc7c0"/>
+                  <!-- candles -->
+                  <g class="candles">
+                    <g class="candle">
+                      <rect x="182.95" y="354" width="6.5" height="22" rx="3.2" fill="#fffdf8" stroke="#241b18"
+                        stroke-width="2.8" />
+                      <rect x="182.95" y="358" width="6.5" height="5" fill="#ff9fbb" />
+                      <circle class="glow" cx="186.2" cy="349" r="13" fill="url(#candleGlow)" />
+                      <path class="flame"
+                        d="M 186.2 339 C 191.39999999999998 347, 191.39999999999998 353, 186.2 353 C 181.0 353, 181.0 347, 186.2 339 Z"
+                        fill="#ffd06a" stroke="#e8892f" stroke-width="2.1" />
+                      <circle class="smoke" cx="186.2" cy="351" r="4.2" fill="#cfc7c0" />
+                    </g>
+                    <g class="candle">
+                      <rect x="197.95" y="354" width="6.5" height="22" rx="3.2" fill="#fffdf8" stroke="#241b18"
+                        stroke-width="2.8" />
+                      <rect x="197.95" y="358" width="6.5" height="5" fill="#8fd6e6" />
+                      <circle class="glow" cx="201.2" cy="349" r="13" fill="url(#candleGlow)" />
+                      <path class="flame"
+                        d="M 201.2 339 C 206.39999999999998 347, 206.39999999999998 353, 201.2 353 C 196.0 353, 196.0 347, 201.2 339 Z"
+                        fill="#ffd06a" stroke="#e8892f" stroke-width="2.1" />
+                      <circle class="smoke" cx="201.2" cy="351" r="4.2" fill="#cfc7c0" />
+                    </g>
+                    <g class="candle">
+                      <rect x="211.75" y="352" width="6.5" height="24" rx="3.2" fill="#fffdf8" stroke="#241b18"
+                        stroke-width="2.8" />
+                      <rect x="211.75" y="356" width="6.5" height="5" fill="#ffd479" />
+                      <circle class="glow" cx="215" cy="347" r="13" fill="url(#candleGlow)" />
+                      <path class="flame"
+                        d="M 215 337 C 220.2 345, 220.2 351, 215 351 C 209.8 351, 209.8 345, 215 337 Z" fill="#ffd06a"
+                        stroke="#e8892f" stroke-width="2.1" />
+                      <circle class="smoke" cx="215" cy="349" r="4.2" fill="#cfc7c0" />
+                    </g>
+                    <g class="candle">
+                      <rect x="224.95" y="354" width="6.5" height="22" rx="3.2" fill="#fffdf8" stroke="#241b18"
+                        stroke-width="2.8" />
+                      <rect x="224.95" y="358" width="6.5" height="5" fill="#8fd6e6" />
+                      <circle class="glow" cx="228.2" cy="349" r="13" fill="url(#candleGlow)" />
+                      <path class="flame"
+                        d="M 228.2 339 C 233.39999999999998 347, 233.39999999999998 353, 228.2 353 C 223.0 353, 223.0 347, 228.2 339 Z"
+                        fill="#ffd06a" stroke="#e8892f" stroke-width="2.1" />
+                      <circle class="smoke" cx="228.2" cy="351" r="4.2" fill="#cfc7c0" />
+                    </g>
+                    <g class="candle">
+                      <rect x="239.95" y="354" width="6.5" height="22" rx="3.2" fill="#fffdf8" stroke="#241b18"
+                        stroke-width="2.8" />
+                      <rect x="239.95" y="358" width="6.5" height="5" fill="#ff9fbb" />
+                      <circle class="glow" cx="243.2" cy="349" r="13" fill="url(#candleGlow)" />
+                      <path class="flame"
+                        d="M 243.2 339 C 248.39999999999998 347, 248.39999999999998 353, 243.2 353 C 238.0 353, 238.0 347, 243.2 339 Z"
+                        fill="#ffd06a" stroke="#e8892f" stroke-width="2.1" />
+                      <circle class="smoke" cx="243.2" cy="351" r="4.2" fill="#cfc7c0" />
+                    </g>
                   </g>
                 </g>
               </g>
             </g>
           </g>
         </g>
-      </g>
-    </svg>
-  </div>
-
-  <!-- curtains -->
-  <div class="valance" aria-hidden="true"></div>
-  <div class="curtain curtain-l" aria-hidden="true"></div>
-  <div class="curtain curtain-r" aria-hidden="true"></div>
-  <button class="opener" id="opener" type="button">
-    <span class="disc"><svg class="ic big" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="9.6" width="17.2" height="11.4" rx="1.6"/><path d="M2.4 9.6h19.2M12 9.6v11.4"/><path d="M12 9.6S10.6 4.2 8.1 4.2a2.2 2.2 0 0 0 0 5.4M12 9.6s1.4-5.4 3.9-5.4a2.2 2.2 0 0 1 0 5.4"/></svg></span>
-    <span>دوس تفتح الستارة</span>
-  </button>
-
-  <div class="confetti" id="confetti" aria-hidden="true"></div>
-
-  <button class="gear" id="gear" type="button" aria-label="الإعدادات"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3.3"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2L5.5 5.5"/></svg></button>
-
-  <div class="controls">
-    <button class="btn primary" id="musicBtn" type="button"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5a2.6 2.6 0 1 1-1.6-2.4V5.6l9.4-1.9v9.2a2.6 2.6 0 1 1-1.6-2.4V7.1L9 8.4z"/></svg></span><span id="musicLabel">شغّل الأغنية</span></button>
-    <button class="btn" id="blowBtn" type="button" disabled><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8.5h10.5a2.8 2.8 0 1 0-2.8-2.8"/><path d="M3 13.5h13.5a2.8 2.8 0 1 1-2.8 2.8"/><path d="M3 18.5h6"/></svg></span><span>اطفي الشمع</span></button>
-    <button class="btn" id="micBtn" type="button" hidden><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9.2" y="2.6" width="5.6" height="11" rx="2.8"/><path d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8v3.4"/></svg></span><span>انفخ</span></button>
-  </div>
-
-  <!-- settings -->
-  <div class="sheet" id="sheet">
-    <h3>الاسم والسن</h3>
-    <p class="note">أي تغيير بيتحفظ في المتصفح ويفضل زي ما هو بعد ما تقفل وتفتح.</p>
-    <div class="row"><label for="inName">الاسم</label><input id="inName" type="text" autocomplete="off" placeholder="نور"></div>
-    <div class="row"><label for="inAge">السن</label><input id="inAge" type="text" inputmode="numeric" autocomplete="off" placeholder="24"></div>
-    <div class="actions">
-      <button class="btn primary" id="saveBtn" type="button">حفظ</button>
-      <button class="btn" id="closeBtn" type="button">إلغاء</button>
+      </svg>
     </div>
+
+    <!-- curtains -->
+    <div class="valance" aria-hidden="true"></div>
+    <div class="curtain curtain-l" aria-hidden="true"></div>
+    <div class="curtain curtain-r" aria-hidden="true"></div>
+    <button class="opener" id="opener" type="button">
+      <span class="disc"><svg class="ic big" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.4" y="9.6" width="17.2" height="11.4" rx="1.6" />
+          <path d="M2.4 9.6h19.2M12 9.6v11.4" />
+          <path d="M12 9.6S10.6 4.2 8.1 4.2a2.2 2.2 0 0 0 0 5.4M12 9.6s1.4-5.4 3.9-5.4a2.2 2.2 0 0 1 0 5.4" />
+        </svg></span>
+      <span>دوس تفتح الستارة</span>
+    </button>
+
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+    <button class="gear" id="gear" type="button" aria-label="الإعدادات"><svg class="ic" viewBox="0 0 24 24"
+        aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <circle cx="12" cy="12" r="3.3" />
+        <path
+          d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2L5.5 5.5" />
+      </svg></button>
+
+    <div class="controls">
+      <button class="btn primary" id="musicBtn" type="button"><span class="ico"><svg class="ic" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path d="M9 17.5a2.6 2.6 0 1 1-1.6-2.4V5.6l9.4-1.9v9.2a2.6 2.6 0 1 1-1.6-2.4V7.1L9 8.4z" />
+          </svg></span><span id="musicLabel">شغّل الأغنية</span></button>
+      <button class="btn" id="blowBtn" type="button" disabled><span class="ico"><svg class="ic" viewBox="0 0 24 24"
+            aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M3 8.5h10.5a2.8 2.8 0 1 0-2.8-2.8" />
+            <path d="M3 13.5h13.5a2.8 2.8 0 1 1-2.8 2.8" />
+            <path d="M3 18.5h6" />
+          </svg></span><span>اطفي الشمع</span></button>
+      <button class="btn" id="micBtn" type="button" hidden><span class="ico"><svg class="ic" viewBox="0 0 24 24"
+            aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <rect x="9.2" y="2.6" width="5.6" height="11" rx="2.8" />
+            <path d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0M12 17.8v3.4" />
+          </svg></span><span>انفخ</span></button>
+    </div>
+
+    <!-- settings -->
+    <div class="sheet" id="sheet">
+      <h3>الاسم والسن</h3>
+      <p class="note">أي تغيير بيتحفظ في المتصفح ويفضل زي ما هو بعد ما تقفل وتفتح.</p>
+      <div class="row"><label for="inName">الاسم</label><input id="inName" type="text" autocomplete="off"
+          placeholder="Nada"></div>
+      <div class="row"><label for="inAge">السن</label><input id="inAge" type="text" inputmode="numeric"
+          autocomplete="off" placeholder="24"></div>
+      <div class="actions">
+        <button class="btn primary" id="saveBtn" type="button">حفظ</button>
+        <button class="btn" id="closeBtn" type="button">إلغاء</button>
+      </div>
+    </div>
+
+    <audio id="song" src="happy-birthday.mp3" loop preload="auto"></audio>
   </div>
 
-  <audio id="song" src="happy-birthday.mp3" loop preload="auto"></audio>
-</div>
-
-<style>
-/* ---- late rules: settle bounce, frozen clap frame, instant debug mode ---- */
-.stage.placed .cake{animation:setdown .62s cubic-bezier(.3,.8,.3,1);transform-box:view-box;transform-origin:215px 492px}
-@keyframes setdown{
-  0%{transform:translateY(-8px)}
-  34%{transform:translateY(0) scaleY(.93)}
-  64%{transform:translateY(0) scaleY(1.04)}
-  100%{transform:none}
-}
-.stage.freeze-clap .arm-l{animation:none!important;transform:rotate(-56deg)}
-.stage.freeze-clap .arm-r{animation:none!important;transform:rotate(56deg)}
-.stage.instant .curtain,.stage.instant .valance,.stage.instant .walker{transition:none!important}
-.stage.instant .walker{transform:none!important}
-</style>
-
-<script>
-/* ==========================================================================
-   CONFIG — الحاجة الوحيدة اللي محتاج تغيّرها
-   character: "boy" (ولد ببدلة) أو "girl" (بنت)
-   name / age: القيم الافتراضية، وتتغيّر من اللينك أو من زرار الإعدادات
-   ========================================================================== */
-const CONFIG = {
-  character: "boy",     // "boy" أو "girl"
-  name: "نور",
-  age: 24,
-  arabicNumerals: true, // true: ٢٤ سنة   |   false: 24 سنة
-  clapBPM: 104          // سرعة التصفيق (بيتبع إيقاع الأغنية)
-};
-
-(function () {
-  "use strict";
-
-  const $ = (id) => document.getElementById(id);
-  const stage    = $("stage");
-  const nameEl   = $("name");
-  const ageEl    = $("age");
-  const revealName = $("revealName");
-  const revealAge  = $("revealAge");
-  const song     = $("song");
-  const musicBtn = $("musicBtn");
-  const musicLabel = $("musicLabel");
-  const blowBtn  = $("blowBtn");
-  const micBtn   = $("micBtn");
-  const gear     = $("gear");
-  const sheet    = $("sheet");
-  const inName   = $("inName");
-  const inAge    = $("inAge");
-  const opener   = $("opener");
-
-  /* ---------- digits ---------- */
-  const AR = "٠١٢٣٤٥٦٧٨٩";
-  const toLatin = (s) => String(s)
-    .replace(/[\u0660-\u0669]/g, (d) => AR.indexOf(d))
-    .replace(/[\u06F0-\u06F9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
-  const toArabic = (s) => String(s).replace(/[0-9]/g, (d) => AR[+d]);
-
-  /* ---------- name / age: URL > saved > CONFIG ---------- */
-  const KEY = "bday.v1";
-  const params = new URLSearchParams(location.search);
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
-
-  const cleanAge = (v, fallback) => {
-    const n = parseInt(toLatin(String(v == null ? "" : v)).replace(/[^0-9]/g, ""), 10);
-    return (isFinite(n) && n >= 0 && n <= 130) ? n : fallback;
-  };
-
-  const state = {
-    name: (params.get("name") || saved.name || CONFIG.name || "").trim() || CONFIG.name,
-    age: cleanAge(params.get("age") || saved.age, CONFIG.age),
-    character: (params.get("character") || CONFIG.character) === "girl" ? "girl" : "boy"
-  };
-
-  const fmtAge = (a) => (CONFIG.arabicNumerals ? toArabic(a) : a) + " سنة";
-
-  function render() {
-    nameEl.textContent = state.name;
-    ageEl.textContent = fmtAge(state.age);
-    revealName.textContent = state.name;
-    revealAge.textContent = CONFIG.arabicNumerals ? toArabic(100) : "100";
-    document.title = "عيد ميلاد سعيد يا " + state.name;
-    stage.dataset.char = state.character;
-  }
-
-  /* ---------- beat ---------- */
-  document.documentElement.style.setProperty("--clapdur", (60 / (CONFIG.clapBPM || 104)).toFixed(3) + "s");
-
-  /* ---------- confetti ---------- */
-  const confLayer = $("confetti");
-  const COLORS = ["#ff8fb0", "#ffd479", "#8fd6e6", "#b98cff", "#fff3d6", "#ff6f91", "#ffb066"];
-  function confetti() {
-    for (let i = 0; i < 90; i++) {
-      const el = document.createElement("i");
-      const w = 5 + Math.random() * 7;
-      el.style.left = (Math.random() * 100) + "%";
-      el.style.width = w + "px";
-      el.style.height = (w * 1.5) + "px";
-      el.style.background = COLORS[i % COLORS.length];
-      el.style.animationDuration = (2.6 + Math.random() * 2.6) + "s";
-      el.style.animationDelay = (Math.random() * 0.9) + "s";
-      confLayer.appendChild(el);
-      setTimeout(() => el.remove(), 7000);
+  <style>
+    /* ---- late rules: settle bounce, frozen clap frame, instant debug mode ---- */
+    .stage.placed .cake {
+      animation: setdown .62s cubic-bezier(.3, .8, .3, 1);
+      transform-box: view-box;
+      transform-origin: 215px 492px
     }
-  }
 
-  /* ---------- bokeh ---------- */
-  const bokeh = $("bokeh");
-  for (let i = 0; i < 16; i++) {
-    const el = document.createElement("i");
-    const s = 4 + Math.random() * 13;
-    el.style.width = el.style.height = s.toFixed(0) + "px";
-    el.style.left = (Math.random() * 100).toFixed(1) + "%";
-    el.style.top = (8 + Math.random() * 78).toFixed(1) + "%";
-    el.style.animationDuration = (9 + Math.random() * 11).toFixed(1) + "s";
-    el.style.animationDelay = (-Math.random() * 14).toFixed(1) + "s";
-    bokeh.appendChild(el);
-  }
+    @keyframes setdown {
+      0% {
+        transform: translateY(-8px)
+      }
 
-  /* ---------- entrance ---------- */
-  let opened = false, walking = false, clapWanted = false;
+      34% {
+        transform: translateY(0) scaleY(.93)
+      }
 
-  function openCurtains() {
-    if (opened) return;
-    opened = true;
-    walking = true;
-    stage.classList.add("open", "walking");
-    setTimeout(() => {
-      walking = false;
-      stage.classList.remove("walking");
-      stage.classList.add("placed");
-      blowBtn.disabled = false;
-      setTimeout(() => stage.classList.remove("placed"), 700);
-      if (clapWanted) stage.classList.add("clapping");
-    }, 2550);
-  }
-  opener.addEventListener("click", openCurtains);
+      64% {
+        transform: translateY(0) scaleY(1.04)
+      }
 
-  /* ---------- music ---------- */
-  function startClap() {
-    musicLabel.textContent = "إيقاف الأغنية";
-    musicBtn.classList.add("primary");
-    if (!opened) { clapWanted = true; openCurtains(); return; }
-    if (walking) { clapWanted = true; return; }
-    stage.classList.add("clapping");
-  }
-  function stopClap() {
-    musicLabel.textContent = "شغّل الأغنية";
-    stage.classList.remove("clapping");
-  }
-
-  musicBtn.addEventListener("click", () => {
-    if (song.paused) {
-      const p = song.play();
-      if (p && p.catch) p.catch(() => { startClap(); }); // no mp3 next to the html? still clap
-    } else {
-      song.pause();
+      100% {
+        transform: none
+      }
     }
-  });
-  song.addEventListener("play", startClap);
-  song.addEventListener("pause", stopClap);
 
-  /* ---------- candles ---------- */
-  let blown = false;
-  function blowAll() {
-    if (blown) return;
-    blown = true;
-    const candles = Array.prototype.slice.call(document.querySelectorAll(".candle"));
-    candles.forEach((c, i) => setTimeout(() => c.classList.add("out"), i * 240));
-    setTimeout(() => {
-      stage.classList.add("blown");
-      confetti();
-    }, candles.length * 240 + 260);
-  }
-  blowBtn.addEventListener("click", blowAll);
+    .stage.freeze-clap .arm-l {
+      animation: none !important;
+      transform: rotate(-56deg)
+    }
 
-  /* ---------- microphone blow (not available on file://) ---------- */
-  const micOK = location.protocol !== "file:" &&
-                navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
-  if (micOK) micBtn.hidden = false;
+    .stage.freeze-clap .arm-r {
+      animation: none !important;
+      transform: rotate(56deg)
+    }
 
-  micBtn.addEventListener("click", async () => {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      const ctx = new Ctx();
-      const src = ctx.createMediaStreamSource(stream);
-      const an = ctx.createAnalyser();
-      an.fftSize = 1024;
-      src.connect(an);
-      const buf = new Uint8Array(an.frequencyBinCount);
-      micBtn.querySelector("span:last-child").textContent = "انفخ دلوقتي";
-      const tick = () => {
-        if (blown) { stream.getTracks().forEach((t) => t.stop()); ctx.close(); return; }
-        an.getByteFrequencyData(buf);
-        let low = 0;
-        for (let i = 0; i < 26; i++) low += buf[i];
-        if (low / 26 > 88) {
-          blowAll();
-          stream.getTracks().forEach((t) => t.stop());
-          ctx.close();
-          micBtn.hidden = true;
-          return;
-        }
-        requestAnimationFrame(tick);
+    .stage.instant .curtain,
+    .stage.instant .valance,
+    .stage.instant .walker {
+      transition: none !important
+    }
+
+    .stage.instant .walker {
+      transform: none !important
+    }
+  </style>
+
+  <script>
+    /* ==========================================================================
+       CONFIG — الحاجة الوحيدة اللي محتاج تغيّرها
+       character: "boy" (ولد ببدلة) أو "girl" (بنت)
+       name / age: القيم الافتراضية، وتتغيّر من اللينك أو من زرار الإعدادات
+       ========================================================================== */
+    const CONFIG = {
+      character: "boy",     // "boy" أو "girl"
+      name: "Nada",
+      age: 24,
+      arabicNumerals: true, // true: ٢٤ سنة   |   false: 24 سنة
+      clapBPM: 104          // سرعة التصفيق (بيتبع إيقاع الأغنية)
+    };
+
+    (function () {
+      "use strict";
+
+      const $ = (id) => document.getElementById(id);
+      const stage = $("stage");
+      const nameEl = $("name");
+      const ageEl = $("age");
+      const revealName = $("revealName");
+      const revealAge = $("revealAge");
+      const song = $("song");
+      const musicBtn = $("musicBtn");
+      const musicLabel = $("musicLabel");
+      const blowBtn = $("blowBtn");
+      const micBtn = $("micBtn");
+      const gear = $("gear");
+      const sheet = $("sheet");
+      const inName = $("inName");
+      const inAge = $("inAge");
+      const opener = $("opener");
+
+      /* ---------- digits ---------- */
+      const AR = "٠١٢٣٤٥٦٧٨٩";
+      const toLatin = (s) => String(s)
+        .replace(/[\u0660-\u0669]/g, (d) => AR.indexOf(d))
+        .replace(/[\u06F0-\u06F9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+      const toArabic = (s) => String(s).replace(/[0-9]/g, (d) => AR[+d]);
+
+      /* ---------- name / age: URL > saved > CONFIG ---------- */
+      const KEY = "bday.v1";
+      const params = new URLSearchParams(location.search);
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+
+      const cleanAge = (v, fallback) => {
+        const n = parseInt(toLatin(String(v == null ? "" : v)).replace(/[^0-9]/g, ""), 10);
+        return (isFinite(n) && n >= 0 && n <= 130) ? n : fallback;
       };
-      tick();
-    } catch (e) {
-      micBtn.hidden = true;
-    }
-  });
 
-  /* ---------- settings ---------- */
-  let snap = null;
-  gear.addEventListener("click", () => {
-    snap = { name: state.name, age: state.age };
-    inName.value = state.name;
-    inAge.value = toLatin(state.age);
-    sheet.classList.add("on");
-  });
-  inName.addEventListener("input", () => {
-    const v = inName.value.trim();
-    if (v) { state.name = v; render(); }
-  });
-  inAge.addEventListener("input", () => {
-    const v = cleanAge(inAge.value, null);
-    if (v !== null) { state.age = v; render(); }
-  });
-  $("saveBtn").addEventListener("click", () => {
-    try { localStorage.setItem(KEY, JSON.stringify({ name: state.name, age: state.age })); } catch (e) {}
-    sheet.classList.remove("on");
-  });
-  $("closeBtn").addEventListener("click", () => {
-    if (snap) { state.name = snap.name; state.age = snap.age; render(); }
-    sheet.classList.remove("on");
-  });
+      const state = {
+        name: (params.get("name") || saved.name || CONFIG.name || "").trim() || CONFIG.name,
+        age: cleanAge(params.get("age") || saved.age, CONFIG.age),
+        character: (params.get("character") || CONFIG.character) === "girl" ? "girl" : "boy"
+      };
 
-  /* ---------- render ---------- */
-  render();
+      const fmtAge = (a) => (CONFIG.arabicNumerals ? toArabic(a) : a) + " سنة";
 
-  /* ---------- screenshot / preview hooks (?state=open|clap|blown) ---------- */
-  const dbg = params.get("state");
-  if (dbg === "open" || dbg === "clap" || dbg === "blown") {
-    stage.classList.add("instant", "open");
-    opened = true;
-    blowBtn.disabled = false;
-    if (dbg === "clap") stage.classList.add("clapping", "freeze-clap");
-    if (dbg === "blown") {
-      blown = true;
-      document.querySelectorAll(".candle").forEach((c) => c.classList.add("out"));
-      stage.classList.add("blown");
-      confetti();
-    }
-  }
-})();
-</script>
+      function render() {
+        nameEl.textContent = state.name;
+        ageEl.textContent = fmtAge(state.age);
+        revealName.textContent = state.name;
+        revealAge.textContent = CONFIG.arabicNumerals ? toArabic(100) : "100";
+        document.title = "عيد ميلاد سعيد يا " + state.name;
+        stage.dataset.char = state.character;
+      }
+
+      /* ---------- beat ---------- */
+      document.documentElement.style.setProperty("--clapdur", (60 / (CONFIG.clapBPM || 104)).toFixed(3) + "s");
+
+      /* ---------- confetti ---------- */
+      const confLayer = $("confetti");
+      const COLORS = ["#ff8fb0", "#ffd479", "#8fd6e6", "#b98cff", "#fff3d6", "#ff6f91", "#ffb066"];
+      function confetti() {
+        for (let i = 0; i < 90; i++) {
+          const el = document.createElement("i");
+          const w = 5 + Math.random() * 7;
+          el.style.left = (Math.random() * 100) + "%";
+          el.style.width = w + "px";
+          el.style.height = (w * 1.5) + "px";
+          el.style.background = COLORS[i % COLORS.length];
+          el.style.animationDuration = (2.6 + Math.random() * 2.6) + "s";
+          el.style.animationDelay = (Math.random() * 0.9) + "s";
+          confLayer.appendChild(el);
+          setTimeout(() => el.remove(), 7000);
+        }
+      }
+
+      /* ---------- bokeh ---------- */
+      const bokeh = $("bokeh");
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("i");
+        const s = 4 + Math.random() * 13;
+        el.style.width = el.style.height = s.toFixed(0) + "px";
+        el.style.left = (Math.random() * 100).toFixed(1) + "%";
+        el.style.top = (8 + Math.random() * 78).toFixed(1) + "%";
+        el.style.animationDuration = (9 + Math.random() * 11).toFixed(1) + "s";
+        el.style.animationDelay = (-Math.random() * 14).toFixed(1) + "s";
+        bokeh.appendChild(el);
+      }
+
+      /* ---------- entrance ---------- */
+      let opened = false, walking = false, clapWanted = false;
+
+      function openCurtains() {
+        if (opened) return;
+        opened = true;
+        walking = true;
+        stage.classList.add("open", "walking");
+        setTimeout(() => {
+          walking = false;
+          stage.classList.remove("walking");
+          stage.classList.add("placed");
+          blowBtn.disabled = false;
+          setTimeout(() => stage.classList.remove("placed"), 700);
+          if (clapWanted) stage.classList.add("clapping");
+        }, 2550);
+      }
+      opener.addEventListener("click", openCurtains);
+
+      /* ---------- music ---------- */
+      function startClap() {
+        musicLabel.textContent = "إيقاف الأغنية";
+        musicBtn.classList.add("primary");
+        if (!opened) { clapWanted = true; openCurtains(); return; }
+        if (walking) { clapWanted = true; return; }
+        stage.classList.add("clapping");
+      }
+      function stopClap() {
+        musicLabel.textContent = "شغّل الأغنية";
+        stage.classList.remove("clapping");
+      }
+
+      musicBtn.addEventListener("click", () => {
+        if (song.paused) {
+          const p = song.play();
+          if (p && p.catch) p.catch(() => { startClap(); }); // no mp3 next to the html? still clap
+        } else {
+          song.pause();
+        }
+      });
+      song.addEventListener("play", startClap);
+      song.addEventListener("pause", stopClap);
+
+      /* ---------- candles ---------- */
+      let blown = false;
+      function blowAll() {
+        if (blown) return;
+        blown = true;
+        const candles = Array.prototype.slice.call(document.querySelectorAll(".candle"));
+        candles.forEach((c, i) => setTimeout(() => c.classList.add("out"), i * 240));
+        setTimeout(() => {
+          stage.classList.add("blown");
+          confetti();
+        }, candles.length * 240 + 260);
+      }
+      blowBtn.addEventListener("click", blowAll);
+
+      /* ---------- microphone blow (not available on file://) ---------- */
+      const micOK = location.protocol !== "file:" &&
+        navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
+      if (micOK) micBtn.hidden = false;
+
+      micBtn.addEventListener("click", async () => {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new Ctx();
+          const src = ctx.createMediaStreamSource(stream);
+          const an = ctx.createAnalyser();
+          an.fftSize = 1024;
+          src.connect(an);
+          const buf = new Uint8Array(an.frequencyBinCount);
+          micBtn.querySelector("span:last-child").textContent = "انفخ دلوقتي";
+          const tick = () => {
+            if (blown) { stream.getTracks().forEach((t) => t.stop()); ctx.close(); return; }
+            an.getByteFrequencyData(buf);
+            let low = 0;
+            for (let i = 0; i < 26; i++) low += buf[i];
+            if (low / 26 > 88) {
+              blowAll();
+              stream.getTracks().forEach((t) => t.stop());
+              ctx.close();
+              micBtn.hidden = true;
+              return;
+            }
+            requestAnimationFrame(tick);
+          };
+          tick();
+        } catch (e) {
+          micBtn.hidden = true;
+        }
+      });
+
+      /* ---------- settings ---------- */
+      let snap = null;
+      gear.addEventListener("click", () => {
+        snap = { name: state.name, age: state.age };
+        inName.value = state.name;
+        inAge.value = toLatin(state.age);
+        sheet.classList.add("on");
+      });
+      inName.addEventListener("input", () => {
+        const v = inName.value.trim();
+        if (v) { state.name = v; render(); }
+      });
+      inAge.addEventListener("input", () => {
+        const v = cleanAge(inAge.value, null);
+        if (v !== null) { state.age = v; render(); }
+      });
+      $("saveBtn").addEventListener("click", () => {
+        try { localStorage.setItem(KEY, JSON.stringify({ name: state.name, age: state.age })); } catch (e) { }
+        sheet.classList.remove("on");
+      });
+      $("closeBtn").addEventListener("click", () => {
+        if (snap) { state.name = snap.name; state.age = snap.age; render(); }
+        sheet.classList.remove("on");
+      });
+
+      /* ---------- render ---------- */
+      render();
+
+      /* ---------- screenshot / preview hooks (?state=open|clap|blown) ---------- */
+      const dbg = params.get("state");
+      if (dbg === "open" || dbg === "clap" || dbg === "blown") {
+        stage.classList.add("instant", "open");
+        opened = true;
+        blowBtn.disabled = false;
+        if (dbg === "clap") stage.classList.add("clapping", "freeze-clap");
+        if (dbg === "blown") {
+          blown = true;
+          document.querySelectorAll(".candle").forEach((c) => c.classList.add("out"));
+          stage.classList.add("blown");
+          confetti();
+        }
+      }
+    })();
+  </script>
 </body>
+
 </html>
