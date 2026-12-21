@@ -1988,7 +1988,7 @@
         const candles = Array.prototype.slice.call(document.querySelectorAll(".candle"));
         candles.forEach((c, i) => setTimeout(() => c.classList.add("out"), i * 240));
         setTimeout(() => {
-          stage.classList.add("blown");
+          stage.classList.add("blown", "clapping");
           confetti();
         }, candles.length * 240 + 260);
       }
@@ -2068,7 +2068,7 @@
         if (dbg === "blown") {
           blown = true;
           document.querySelectorAll(".candle").forEach((c) => c.classList.add("out"));
-          stage.classList.add("blown");
+          stage.classList.add("blown", "clapping");
           confetti();
         }
       }
