@@ -55,6 +55,9 @@
     .stage {
       position: fixed;
       inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       overflow: hidden;
       background:
         radial-gradient(115% 62% at 50% 4%, #43235e 0%, #2c1543 34%, #1a0d2b 64%, #0d0616 100%);
@@ -183,29 +186,28 @@
 
     /* ---------- header ---------- */
     .hdr {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      position: relative;
+      flex: 0 0 auto;
+      width: 100%;
       z-index: 6;
-      padding: 34px 22px 0;
+      padding: clamp(22px, 3.6vh, 42px) 20px 0;
       text-align: center;
       pointer-events: none;
     }
 
     .kicker {
-      font-size: 12.5px;
+      font-size: clamp(15px, 1.35vw, 19px);
       letter-spacing: .16em;
       font-weight: 600;
       color: var(--gold);
-      opacity: .9;
-      margin: 0 0 10px;
+      opacity: .92;
+      margin: 0 0 clamp(6px, .9vh, 10px);
     }
 
     .name {
       margin: 0;
-      font-size: 44px;
-      line-height: 1.16;
+      font-size: clamp(44px, 5.2vw, 70px);
+      line-height: 1.12;
       font-weight: 800;
       color: #fff;
       letter-spacing: -.01em;
@@ -214,19 +216,20 @@
     }
 
     .age {
-      margin: 8px 0 0;
-      font-size: 17px;
-      font-weight: 600;
+      margin: clamp(6px, .9vh, 10px) 0 0;
+      font-size: clamp(22px, 2.1vw, 31px);
+      font-weight: 700;
       color: var(--gold-2);
-      opacity: .92;
+      opacity: .95;
       letter-spacing: .02em;
     }
 
     .reveal {
-      margin: 14px auto 0;
-      max-width: 300px;
-      font-size: 15px;
-      line-height: 1.6;
+      margin: clamp(10px, 1.4vh, 16px) auto 0;
+      max-width: min(560px, 92vw);
+      font-size: clamp(20px, 1.9vw, 27px);
+      line-height: 1.55;
+      font-weight: 600;
       color: var(--cream);
       opacity: 0;
       transform: translateY(10px);
@@ -235,7 +238,7 @@
 
     .reveal b {
       color: var(--gold);
-      font-weight: 700
+      font-weight: 800
     }
 
     .stage.blown .reveal {
@@ -245,18 +248,21 @@
 
     /* ---------- scene / character ---------- */
     .scene {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 74px;
-      height: 69vh;
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
       z-index: 5;
     }
 
     .walker-svg {
       display: block;
       width: 100%;
-      height: 100%;
+      height: 92%;
+      max-height: 600px;
       overflow: visible
     }
 
@@ -809,16 +815,15 @@
 
     /* ---------- controls ---------- */
     .controls {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 22px;
+      position: relative;
+      flex: 0 0 auto;
+      width: 100%;
       z-index: 11;
       display: flex;
       gap: 10px;
       justify-content: center;
       align-items: center;
-      padding: 0 18px;
+      padding: 12px 18px calc(20px + env(safe-area-inset-bottom, 0px));
     }
 
     .btn {
@@ -890,7 +895,7 @@
     .gear {
       position: absolute;
       left: 14px;
-      top: 18px;
+      top: calc(16px + env(safe-area-inset-top, 0px));
       z-index: 11;
       width: 38px;
       height: 38px;
@@ -1014,6 +1019,86 @@
       }
     }
 
+    /* ---------- responsive ---------- */
+    @media (max-width: 640px) {
+      .hdr {
+        padding: calc(44px + env(safe-area-inset-top, 0px)) 16px 0;
+      }
+
+      .kicker {
+        font-size: clamp(14.5px, 4.2vw, 17.5px);
+        margin-bottom: 6px;
+      }
+
+      .name {
+        font-size: clamp(42px, 13vw, 56px);
+        line-height: 1.12;
+      }
+
+      .age {
+        font-size: clamp(21px, 6.2vw, 27px);
+        margin-top: 8px;
+      }
+
+      .reveal {
+        font-size: clamp(19px, 5.4vw, 24px);
+        line-height: 1.5;
+        margin-top: 12px;
+        max-width: 94vw;
+      }
+
+      .walker-svg {
+        height: 80%;
+        max-height: 430px;
+      }
+
+      .controls {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px calc(18px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .btn {
+        font-size: 13.5px;
+        padding: 10px 14px;
+        gap: 6px;
+      }
+    }
+
+    @media (max-height: 560px) {
+      .hdr {
+        padding: 12px 16px 0;
+      }
+
+      .kicker {
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+
+      .name {
+        font-size: clamp(28px, 6.5vh, 42px);
+      }
+
+      .age {
+        font-size: clamp(16px, 3.6vh, 21px);
+        margin-top: 4px;
+      }
+
+      .reveal {
+        font-size: clamp(15px, 3.2vh, 20px);
+        margin-top: 6px;
+        line-height: 1.4;
+      }
+
+      .walker-svg {
+        height: 92%;
+      }
+
+      .controls {
+        padding: 8px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
     /* ---------- reduced motion ---------- */
     @media (prefers-reduced-motion: reduce) {
       .walker {
@@ -1132,14 +1217,14 @@
     <header class="hdr">
       <p class="kicker">Happy Birthday</p>
       <h1 class="name" id="name">Nada</h1>
-      <p class="age" id="age">24</p>
-      <p class="reveal" id="reveal">كل سنة بخير يا <b id="revealName">ندا</b><br>وعقبال <b id="revealAge">١٠٠</b> سنة 🎉
+      <p class="age" id="age">٢٥ سنة</p>
+      <p class="reveal" id="reveal">كل سنة وانت طيب يا <b id="revealName">Nada</b><br>وعقبال <b id="revealAge">١٠٠</b> سنة 🎉
       </p>
     </header>
 
     <!-- ============ scene ============ -->
     <div class="scene">
-      <svg class="walker-svg" viewBox="66 70 298 500" preserveAspectRatio="xMidYMax meet"
+      <svg class="walker-svg" viewBox="66 42 298 528" preserveAspectRatio="xMidYMax meet"
         aria-label="شخصية كرتونية تحمل تورتة">
         <defs>
           <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
@@ -1696,7 +1781,7 @@
       character: "boy",     // "boy" أو "girl"
       name: "Nada",
       age: 25,
-      arabicNumerals: true, // true: ٢٤ سنة   |   false: 24 سنة
+      arabicNumerals: true, // true: ٢٥ سنة   |   false: 25 سنة
       clapBPM: 104          // سرعة التصفيق (بيتبع إيقاع الأغنية)
     };
 
@@ -1728,7 +1813,7 @@
       const toArabic = (s) => String(s).replace(/[0-9]/g, (d) => AR[+d]);
 
       /* ---------- name / age: URL > saved > CONFIG ---------- */
-      const KEY = "bday.v1";
+      const KEY = "bday.v2";
       const params = new URLSearchParams(location.search);
       let saved = {};
       try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
