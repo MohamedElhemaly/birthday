@@ -1218,7 +1218,7 @@
       <p class="kicker">Happy Birthday</p>
       <h1 class="name" id="name">Nada</h1>
       <p class="age" id="age">٢٥ سنة</p>
-      <p class="reveal" id="reveal">كل سنة وانت طيبة يا <b id="revealName">Nada</b><br>وعقبال <b id="revealAge">١٠٠</b> سنة 🎉
+      <p class="reveal" id="reveal">كل سنة وانتي معايا ي <b>Katosaaa</b><br>والسنة الجايه تكوني في بيتي ان شاء الله
       </p>
     </header>
 
@@ -1834,8 +1834,8 @@
       function render() {
         nameEl.textContent = state.name;
         ageEl.textContent = fmtAge(state.age);
-        revealName.textContent = state.name;
-        revealAge.textContent = CONFIG.arabicNumerals ? toArabic(100) : "100";
+        if (revealName) revealName.textContent = state.name;
+        if (revealAge) revealAge.textContent = CONFIG.arabicNumerals ? toArabic(100) : "100";
         document.title = "عيد ميلاد سعيد يا " + state.name;
         stage.dataset.char = state.character;
       }
